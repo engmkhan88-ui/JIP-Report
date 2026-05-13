@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ميناء جدة الإسلامي — التقرير التشغيلي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Cairo',sans-serif;background:#f0f4f8;color:#1a2e40;direction:rtl;}
+.hdr{background:linear-gradient(135deg,#0b3d6b,#1a6fa8);padding:14px 16px;}
+.hdr-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.logo-area{display:flex;align-items:center;gap:10px;}
+.logo-area img{height:44px;width:44px;object-fit:contain;}
+.vdiv{width:1px;height:40px;background:rgba(255,255,255,0.3);}
+.tabs{display:flex;background:rgba(0,0,0,0.2);margin-top:0;}
+.tab{flex:1;padding:10px 2px;border:none;background:transparent;color:rgba(255,255,255,0.6);font-family:'Cairo';font-size:11px;cursor:pointer;border-bottom:3px solid transparent;}
+.tab.active{color:#fff;font-weight:700;border-bottom-color:#fff;}
+.pg{display:none;padding:14px;}
+.pg.active{display:block;}
+.sec{background:#fff;border:1.5px solid #d0dce8;border-radius:14px;padding:15px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,0.05);}
+.sh{display:flex;align-items:center;gap:9px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid #2a8fa5;}
+.sh .ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.sh .ttl{font-size:14px;font-weight:800;color:#0b3d6b;}
+.sh .sub{font-size:10px;color:#4a6174;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.kpi{border-radius:12px;padding:13px;border:1.5px solid #d0dce8;background:#f5f7fa;position:relative;overflow:hidden;transition:box-shadow .2s,transform .15s;}
+.kpi.click{cursor:pointer;}
+.kpi.click:hover{box-shadow:0 4px 16px rgba(0,0,0,0.1);transform:translateY(-2px);}
+.kpi .ic{font-size:20px;margin-bottom:6px;}
+.kpi .lbl{font-size:10px;color:#4a6174;font-weight:600;margin-bottom:3px;}
+.kpi .val{font-size:22px;font-weight:900;line-height:1.1;color:#0b3d6b;}
+.kpi .sub{font-size:10px;color:#7a95a8;margin-top:3px;}
+.kpi .tag{position:absolute;top:8px;left:8px;font-size:8px;padding:2px 6px;border-radius:10px;font-weight:700;background:#2a8fa522;color:#2a8fa5;}
+.pbar-wrap{margin-top:7px;}
+.pbar-row{display:flex;justify-content:space-between;font-size:9px;color:#7a95a8;margin-bottom:3px;}
+.pbar{height:6px;background:#e8eef5;border-radius:3px;}
+.pbar-f{height:100%;border-radius:3px;transition:width .5s;}
+.row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #e8eef5;font-size:12px;}
+.row:last-child{border-bottom:none;}
+.row .lbl{color:#4a6174;}
+.row .val{font-weight:700;}
+.tb{background:#e8f4f7;border:1.5px solid #a8d8e3;border-radius:12px;padding:13px;margin-bottom:10px;}
+.tb.gold{background:#fef9ed;border-color:#f5d78e;}
+.tb.green{background:#edf7f2;border-color:#a3d9bc;}
+.tb-hdr{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.tb-hdr .nm{font-size:13px;font-weight:800;color:#0b3d6b;}
+.tb-hdr .en{font-size:10px;color:#4a6174;}
+.alert{background:#fdf2f2;border:1px solid #f5c0bb;border-radius:8px;padding:8px 12px;margin-top:8px;font-size:11px;color:#c0392b;font-weight:600;display:none;}
+.footer{background:#0b3d6b;color:rgba(255,255,255,0.5);padding:11px 16px;display:flex;justify-content:space-between;font-size:10px;flex-wrap:wrap;gap:4px;}
+/* Modal */
+#overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(11,61,107,0.55);backdrop-filter:blur(4px);z-index:1000;align-items:flex-start;justify-content:center;padding:8px;overflow-y:auto;}
+#overlay.on{display:flex;}
+.modal{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:500px;margin-top:8px;box-shadow:0 20px 60px rgba(0,0,0,0.25);}
+.modal-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:11px;border-bottom:2px solid #e8eef5;}
+.modal-title{font-size:15px;font-weight:900;color:#0b3d6b;}
+.close-btn{background:#fdf2f2;border:1px solid #f5c0bb;color:#c0392b;border-radius:8px;padding:5px 14px;cursor:pointer;font-family:'Cairo';font-size:12px;font-weight:700;}
+.m-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;}
+.mk{border-radius:9px;padding:9px 6px;text-align:center;border:1px solid;}
+.mk .i{font-size:14px;}
+.mk .l{font-size:8px;color:#4a6174;margin:3px 0;}
+.mk .v{font-size:14px;font-weight:900;}
+.ptabs{display:flex;gap:3px;margin-bottom:12px;background:#f5f7fa;border-radius:9px;padding:3px;}
+.ptab{flex:1;padding:7px 4px;border:none;border-radius:7px;cursor:pointer;font-family:'Cairo';font-size:11px;color:#4a6174;background:transparent;}
+.ptab.active{background:#fff;color:#0b3d6b;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,0.1);}
+.mavgs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px;}
+.mavg{background:#f5f7fa;border:1px solid #d0dce8;border-radius:9px;padding:9px;text-align:center;}
+.mavg .l{font-size:9px;color:#4a6174;margin-bottom:3px;}
+.mavg .v{font-size:15px;font-weight:700;}
+.fbox{background:#fef9ed;border:1px solid #f5d78e;border-radius:10px;padding:11px;margin-top:10px;display:none;}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
+.fi{background:#fff;border:1px solid #f5d78e;border-radius:8px;padding:8px;text-align:center;}
+.fi .l{font-size:9px;color:#4a6174;}
+.fi .v{font-size:16px;font-weight:700;color:#c8860a;}
+.meta-row{background:#f5f7fa;border-radius:8px;padding:7px 11px;margin-bottom:12px;font-size:10px;color:#4a6174;display:flex;gap:12px;flex-wrap:wrap;}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-thumb{background:#2a8fa5;border-radius:3px;}
+
+/* ═══ PRINT STYLES ═══ */
+@media print {
+  @page { size: A4 portrait; margin: 12mm 10mm; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body { background: #fff !important; direction: rtl; font-family: 'Cairo', sans-serif; }
+  .hdr { display: block !important; padding: 10px 14px !important; -webkit-print-color-adjust: exact; }
+  .tabs { display: none !important; }
+  .pg { display: none !important; }
+  .footer { display: none !important; }
+  #overlay { display: none !important; }
+
+  /* Show print layout */
+  #print-layout { display: block !important; }
+
+  .p-page { page-break-after: always; padding: 0; }
+  .p-page:last-child { page-break-after: auto; }
+
+  .p-sec { background: #fff; border: 1.5px solid #d0dce8; border-radius: 10px; padding: 12px; margin-bottom: 10px; break-inside: avoid; }
+  .p-sh { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 2px solid #2a8fa5; }
+  .p-sh .ic { width: 28px; height: 28px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+  .p-sh .ttl { font-size: 13px; font-weight: 800; color: #0b3d6b; }
+  .p-sh .sub { font-size: 9px; color: #4a6174; }
+  .p-g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .p-g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .p-g4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .p-kpi { background: #f5f7fa; border: 1px solid #d0dce8; border-radius: 9px; padding: 10px; }
+  .p-kpi .lbl { font-size: 9px; color: #4a6174; font-weight: 600; margin-bottom: 3px; }
+  .p-kpi .val { font-size: 18px; font-weight: 900; line-height: 1.1; }
+  .p-kpi .sub { font-size: 9px; color: #7a95a8; margin-top: 2px; }
+  .p-bar { height: 5px; background: #e8eef5; border-radius: 3px; margin-top: 5px; }
+  .p-bar-f { height: 100%; border-radius: 3px; }
+  .p-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #f0f0f0; font-size: 11px; }
+  .p-row .lbl { color: #4a6174; }
+  .p-row .val { font-weight: 700; }
+  .p-tb { border-radius: 9px; padding: 10px; margin-bottom: 8px; border: 1px solid; }
+  .p-hdr-port { background: linear-gradient(135deg, #0b3d6b, #1a6fa8); color: white; padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+  .p-chart-wrap { break-inside: avoid; }
+}
+
+/* Print layout - hidden on screen */
+#print-layout { display: none; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-top">
+    <div class="logo-area">
+      <img src="data:image/png;base64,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" alt="Mawani">
+      <div class="vdiv"></div>
+      <div>
+        <div style="font-size:13px;font-weight:900;color:#fff">موانئ <span style="font-size:9px;letter-spacing:2px">MAWANI</span></div>
+        <div style="font-size:8px;color:rgba(255,255,255,0.6)">SAUDI PORTS AUTHORITY</div>
+      </div>
+      <div class="vdiv"></div>
+      <div>
+        <div style="font-size:14px;font-weight:900;color:#fff">ميناء جدة الإسلامي</div>
+        <div style="font-size:9px;color:rgba(255,255,255,0.7)">التقرير التشغيلي اليومي</div>
+      </div>
+    </div>
+    <div style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:12px;padding:7px 14px;text-align:center">
+      <div style="font-size:13px;font-weight:900;color:#fff" id="hdr-date">—</div>
+      <div style="font-size:9px;color:rgba(255,255,255,0.7)">آخر 24 ساعة</div>
+    </div>
+  </div>
+  <div style="display:flex;height:4px;margin-top:12px">
+    <div style="flex:1;background:#2a8fa5"></div><div style="flex:1;background:#1a7a8f"></div>
+    <div style="flex:1;background:#1a6fa8"></div><div style="flex:1;background:#0d4f8a"></div>
+    <div style="flex:1;background:#0b3d6b"></div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab(0)">📅 24 ساعة</button>
+    <button class="tab" onclick="showTab(1)">📊 تجميعي</button>
+    <button class="tab" onclick="showTab(2)">📈 تحليل</button>
+    <button class="tab" onclick="showTab(3)">➕ تحديث</button>
+    <button class="tab" onclick="showTab(4)">🖨 طباعة</button>
+  </div>
+</div>
+
+<!-- PAGE 0: 24H -->
+<div class="pg active" id="pg0">
+
+  <!-- 1. المناولة -->
+  <div class="sec">
+    <div class="sh" style="border-bottom-color:#2a8fa5">
+      <div class="ic" style="background:#e8f4f7">🏗</div>
+      <div><div class="ttl">عمليات المناولة</div><div class="sub">آخر 24 ساعة — جميع أنواع البضائع</div></div>
+    </div>
+    <div class="g2">
+      <div class="kpi click" style="background:#e8f4f7;border-color:#a8d8e3" onclick="openModal('exp')">
+        <div class="tag">📊 تفاعلي</div>
+        <div class="ic">📤</div><div class="lbl">حاويات صادر</div>
+        <div class="val" style="color:#2a8fa5" id="v-exp">—</div>
+      </div>
+      <div class="kpi click" style="background:#fef9ed;border-color:#f5d78e" onclick="openModal('imp')">
+        <div class="tag" style="background:#c8860a22;color:#c8860a">📊 تفاعلي</div>
+        <div class="ic">📥</div><div class="lbl">حاويات وارد</div>
+        <div class="val" style="color:#c8860a" id="v-imp">—</div>
+      </div>
+      <div class="kpi click" style="background:#edf7f2;border-color:#a3d9bc" onclick="openModal('genImp')">
+        <div class="tag" style="background:#1a7a4a22;color:#1a7a4a">📊 تفاعلي</div>
+        <div class="ic">🚚</div><div class="lbl">بضائع عامة وارد</div>
+        <div class="val" style="color:#1a7a4a" id="v-gen">—</div><div class="sub">طن</div>
+      </div>
+      <div class="kpi click" style="background:#f5f7fa;border-color:#d0dce8" onclick="openModal('roroExp')">
+        <div class="tag">📊 تفاعلي</div>
+        <div class="ic">🚗</div><div class="lbl">رو-رو صادر</div>
+        <div class="val" style="color:#546e7a" id="v-roroExp">—</div><div class="sub">عربة</div>
+      </div>
+      <div class="kpi click" style="background:#f5f7fa;border-color:#d0dce8" onclick="openModal('roroImp')">
+        <div class="tag">📊 تفاعلي</div>
+        <div class="ic">🚙</div><div class="lbl">رو-رو وارد</div>
+        <div class="val" style="color:#546e7a" id="v-roroImp">—</div><div class="sub">عربة</div>
+      </div>
+    </div>
+    <div class="kpi click" style="background:#f5eef8;border-color:#c9a8e0;margin-bottom:10px" onclick="openModal('total')">
+      <div class="tag" style="background:#6c348322;color:#6c3483">📊 تفاعلي</div>
+      <div class="ic">📊</div><div class="lbl">إجمالي الحاويات المناولة — 24 ساعة</div>
+      <div class="val" style="color:#6c3483;font-size:26px" id="v-total">—</div>
+      <div class="sub" id="v-total-sub">—</div>
+    </div>
+    <div class="g2">
+      <div class="kpi click" style="background:#edf7f2;border-color:#a3d9bc" onclick="openModal('trk')">
+        <div class="tag" style="background:#1a7a4a22;color:#1a7a4a">📊 تفاعلي</div>
+        <div class="ic">🚛</div><div class="lbl">الشاحنات الزائرة</div>
+        <div class="val" style="color:#1a7a4a" id="v-trk">—</div>
+      </div>
+      <div class="kpi click" style="background:#f5eef8;border-color:#c9a8e0" onclick="openModal('dep')">
+        <div class="tag" style="background:#6c348322;color:#6c3483">📊 تفاعلي</div>
+        <div class="ic">🚪</div><div class="lbl">حاويات مغادِرة</div>
+        <div class="val" style="color:#6c3483" id="v-dep">—</div>
+      </div>
+      <div class="kpi click" style="background:#f5eef8;border:2px solid #6c3483;grid-column:span 2;cursor:pointer" onclick="openRatioModal()">
+        <div class="tag" style="background:#6c348322;color:#6c3483">📊 تفاعلي</div>
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px">
+          <span style="font-size:16px">⚖️</span>
+          <span style="font-weight:800;color:#0b3d6b;font-size:11px">نسبة الصادر إلى الوارد — مؤشر التوازن</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center">
+          <div style="background:#fff;border-radius:8px;padding:8px;border:1px solid #c9a8e0">
+            <div style="font-size:8px;color:#4a6174;font-weight:600;margin-bottom:4px">📅 اليوم</div>
+            <div style="font-size:22px;font-weight:900" id="v-ratio-day">—</div>
+            <div style="font-size:8px;color:#7a95a8;margin-top:2px" id="v-ratio-day-nums">—</div>
+            <div style="font-size:8px;font-weight:600;margin-top:3px" id="v-ratio-day-lbl">—</div>
+            <div id="v-ratio-day-bar" style="height:5px;background:#e8eef5;border-radius:3px;margin-top:5px"><div id="v-ratio-day-fill" style="height:100%;border-radius:3px;width:50%"></div></div>
+          </div>
+          <div style="background:#fff;border-radius:8px;padding:8px;border:1px solid #c9a8e0">
+            <div style="font-size:8px;color:#4a6174;font-weight:600;margin-bottom:4px">📆 الأسبوع</div>
+            <div style="font-size:22px;font-weight:900" id="v-ratio-week">—</div>
+            <div style="font-size:8px;color:#7a95a8;margin-top:2px" id="v-ratio-week-nums">—</div>
+            <div style="font-size:8px;font-weight:600;margin-top:3px" id="v-ratio-week-lbl">—</div>
+            <div id="v-ratio-week-bar" style="height:5px;background:#e8eef5;border-radius:3px;margin-top:5px"><div id="v-ratio-week-fill" style="height:100%;border-radius:3px;width:50%"></div></div>
+          </div>
+          <div style="background:#fff;border-radius:8px;padding:8px;border:1px solid #c9a8e0">
+            <div style="font-size:8px;color:#4a6174;font-weight:600;margin-bottom:4px">📊 التراكمي</div>
+            <div style="font-size:22px;font-weight:900" id="v-ratio-cum">—</div>
+            <div style="font-size:8px;color:#7a95a8;margin-top:2px" id="v-ratio-cum-nums">—</div>
+            <div style="font-size:8px;font-weight:600;margin-top:3px" id="v-ratio-cum-lbl">—</div>
+            <div id="v-ratio-cum-bar" style="height:5px;background:#e8eef5;border-radius:3px;margin-top:5px"><div id="v-ratio-cum-fill" style="height:100%;border-radius:3px;width:50%"></div></div>
+          </div>
+        </div>
+        <div style="font-size:7.5px;color:#7a95a8;margin-top:7px;text-align:center;border-top:1px solid #e8eef5;padding-top:5px">
+          🟢 &gt;1.0x صادر يغطي الوارد &nbsp;|&nbsp; 🟡 0.95–1.0x توازن &nbsp;|&nbsp; 🔴 &lt;0.95x وارد يتراكم &nbsp;|&nbsp; اضغط للتفاصيل
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. جاهزية الساحات -->
+  <div class="sec">
+    <div class="sh" style="border-bottom-color:#c8860a">
+      <div class="ic" style="background:#fef9ed">📦</div>
+      <div><div class="ttl">جاهزية الساحات</div><div class="sub">إشغال المحطات والطاقة الاستيعابية</div></div>
+    </div>
+    <!-- RSGT -->
+    <div class="tb">
+      <div class="tb-hdr"><div style="font-size:20px">🔵</div>
+        <div><div class="nm">RSGT — بوابة البحر الأحمر</div><div class="en">Red Sea Gateway Terminal</div></div></div>
+      <div class="g2">
+        <div class="kpi click" style="background:#fff;border-color:#a8d8e3" onclick="openModal('rsTot')">
+          <div class="tag">📊 تفاعلي</div>
+          <div class="ic">🏗</div><div class="lbl">الحاويات الحالية</div>
+          <div class="val" style="color:#2a8fa5" id="v-rsTot">—</div>
+          <div class="sub" id="v-rsOcc">—</div>
+          <div class="pbar-wrap">
+            <div class="pbar-row"><span>الطاقة: 84,919</span><span id="p-rsyard-t">—</span></div>
+            <div class="pbar"><div class="pbar-f" id="p-rsyard" style="background:#2a8fa5"></div></div>
+          </div>
+        </div>
+        <div class="kpi click" style="background:#fff;border-color:#a3d9bc" onclick="openModal('rsP')">
+          <div class="tag" style="background:#1a7a4a22;color:#1a7a4a">📊 تفاعلي</div>
+          <div class="ic">🧊</div><div class="lbl">حاويات مبردة</div>
+          <div class="val" id="v-rsR" style="color:#1a7a4a">—</div>
+          <div class="sub" id="v-rsP">—</div>
+          <div class="pbar-wrap">
+            <div class="pbar-row"><span>المقابس: 2,584</span><span id="p-rscool-t">—</span></div>
+            <div class="pbar"><div class="pbar-f" id="p-rscool"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- DPW -->
+    <div class="tb gold">
+      <div class="tb-hdr"><div style="font-size:20px">🟡</div>
+        <div><div class="nm">DP World — موانئ دبي العالمية</div><div class="en">Dubai Ports World</div></div></div>
+      <div class="g2">
+        <div class="kpi click" style="background:#fff;border-color:#f5d78e" onclick="openModal('dpTot')">
+          <div class="tag" style="background:#c8860a22;color:#c8860a">📊 تفاعلي</div>
+          <div class="ic">🏗</div><div class="lbl">الحاويات الحالية</div>
+          <div class="val" style="color:#c8860a" id="v-dpTot">—</div>
+          <div class="sub" id="v-dpOcc">—</div>
+          <div class="pbar-wrap">
+            <div class="pbar-row"><span>الطاقة: 57,675</span><span id="p-dpyard-t">—</span></div>
+            <div class="pbar"><div class="pbar-f" id="p-dpyard" style="background:#c8860a"></div></div>
+          </div>
+        </div>
+        <div class="kpi click" style="background:#fff;border-color:#f5c0bb" onclick="openModal('dpP')">
+          <div class="tag" style="background:#c0392b22;color:#c0392b">📊 تفاعلي</div>
+          <div class="ic">🧊</div><div class="lbl">حاويات مبردة</div>
+          <div class="val" id="v-dpR" style="color:#c0392b">—</div>
+          <div class="sub" id="v-dpP">—</div>
+          <div class="pbar-wrap">
+            <div class="pbar-row"><span>المقابس: 2,292</span><span id="p-dpcool-t">—</span></div>
+            <div class="pbar"><div class="pbar-f" id="p-dpcool"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="alert" id="dpw-alert">⚠️ تحذير: إشغال التبريد مرتفع — يستدعي المتابعة الفورية</div>
+    </div>
+    <!-- MPT -->
+    <div class="tb green">
+      <div class="tb-hdr"><div style="font-size:20px">🟢</div>
+        <div><div class="nm">MPT — بوابة البحار</div><div class="en">Multipurpose Terminal</div></div></div>
+      <div class="g2">
+        <div class="kpi click" style="background:#fff;border-color:#a3d9bc" onclick="openModal('mptGenOcc')">
+          <div class="tag" style="background:#1a7a4a22;color:#1a7a4a">📊 تفاعلي</div>
+          <div class="ic">🏭</div><div class="lbl">ساحة البضائع العامة — إشغال</div>
+          <div class="val" style="color:#1a7a4a" id="v-mptGenOcc">—</div><div class="sub">%</div>
+          <div class="pbar-wrap">
+            <div class="pbar-row"><span>الشاغر: <span id="v-mptGenFree">—</span>%</span><span id="v-mptGenOcc-t">—</span></div>
+            <div class="pbar"><div class="pbar-f" id="pb-mptGen"></div></div>
+          </div>
+        </div>
+        <div class="kpi click" style="background:#fff;border-color:#a3d9bc" onclick="openModal('mptCarOcc')">
+          <div class="tag" style="background:#1a7a4a22;color:#1a7a4a">📊 تفاعلي</div>
+          <div class="ic">🚗</div><div class="lbl">مبنى السيارات</div>
+          <div class="val" style="color:#1a7a4a" id="v-mptCarCount">—</div><div class="sub">سيارة — إشغال: <span id="v-mptCarOcc">—</span>%</div>
+          <div class="pbar-wrap">
+            <div class="pbar-row"><span>الطاقة: 15,000</span><span id="v-mptCarOcc-t">—</span></div>
+            <div class="pbar"><div class="pbar-f" id="pb-mptCar"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. القطع البحرية -->
+  <div class="sec">
+    <div class="sh" style="border-bottom-color:#0b3d6b">
+      <div class="ic" style="background:#e8f4f7">⚓</div>
+      <div><div class="ttl">جاهزية القطع البحرية</div></div>
+    </div>
+    <div class="g2">
+      <div style="background:#e8f4f7;border:1.5px solid #a8d8e3;border-radius:12px;padding:14px;text-align:center">
+        <div style="font-size:28px">⚓</div>
+        <div style="font-size:10px;color:#4a6174;margin-top:4px">إجمالي القاطرات العاملة</div>
+        <div style="font-size:30px;font-weight:900;color:#0b3d6b">8</div>
+        <div style="font-size:10px;color:#4a6174">قاطرة بحرية</div>
+      </div>
+      <div style="background:#edf7f2;border:1.5px solid #a3d9bc;border-radius:12px;padding:14px;text-align:center">
+        <div style="font-size:28px">✅</div>
+        <div style="font-size:10px;color:#4a6174;margin-top:4px">الحالة التشغيلية</div>
+        <div style="font-size:14px;font-weight:700;color:#1a7a4a;margin-top:4px">جاهزية كاملة</div>
+        <div style="font-size:10px;color:#4a6174">100%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. السفن المتوقعة -->
+  <div class="sec">
+    <div class="sh" style="border-bottom-color:#1a6fa8">
+      <div class="ic" style="background:#e8f4f7">🚢</div>
+      <div><div class="ttl">حركة السفن المتوقعة</div><div class="sub">خلال الـ 10 أيام القادمة</div></div>
+    </div>
+    <div class="g2">
+      <div class="kpi click" style="background:#e8f4f7;border-color:#a8d8e3" onclick="openModal('vessels')">
+        <div class="tag" style="background:#0b3d6b22;color:#0b3d6b">📊 تفاعلي</div>
+        <div class="ic">🚢</div><div class="lbl">إجمالي السفن المتوقعة</div>
+        <div class="val" style="color:#0b3d6b" id="v-vessels">—</div><div class="sub">سفينة</div>
+      </div>
+      <div style="background:#e8f4f7;border:1.5px solid #a8d8e3;border-radius:12px;padding:13px">
+        <div style="font-size:18px">📦</div><div style="font-size:10px;color:#4a6174;margin:4px 0 3px">سفن الحاويات</div>
+        <div style="font-size:20px;font-weight:900;color:#2a8fa5" id="v-vesselsCont">—</div>
+        <div style="font-size:10px;color:#7a95a8">سفينة</div>
+      </div>
+      <div style="background:#edf7f2;border:1.5px solid #a3d9bc;border-radius:12px;padding:13px">
+        <div style="font-size:18px">🏭</div><div style="font-size:10px;color:#4a6174;margin:4px 0 3px">سفن البضائع العامة</div>
+        <div style="font-size:20px;font-weight:900;color:#1a7a4a" id="v-vesselsGen">—</div>
+        <div style="font-size:10px;color:#7a95a8">سفينة</div>
+      </div>
+      <div style="background:#fef9ed;border:1.5px solid #f5d78e;border-radius:12px;padding:13px">
+        <div style="font-size:18px">📦</div><div style="font-size:10px;color:#4a6174;margin:4px 0 3px">الحاويات المتوقعة</div>
+        <div style="font-size:20px;font-weight:900;color:#c8860a" id="v-expCont">—</div>
+        <div style="font-size:10px;color:#7a95a8">حاوية</div>
+      </div>
+      <div style="background:#f5f7fa;border:1.5px solid #d0dce8;border-radius:12px;padding:13px">
+        <div style="font-size:18px">⚖️</div><div style="font-size:10px;color:#4a6174;margin:4px 0 3px">الطنيات المتوقعة</div>
+        <div style="font-size:20px;font-weight:900;color:#546e7a" id="v-tons">—</div>
+        <div style="font-size:10px;color:#7a95a8">طن</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 1: CUMULATIVE -->
+<div class="pg" id="pg1">
+  <div class="sec">
+    <div class="sh" style="border-bottom-color:#2a8fa5">
+      <div class="ic" style="background:#e8f4f7">📊</div>
+      <div><div class="ttl">الإجماليات التراكمية</div><div class="sub" id="cum-period">—</div></div>
+    </div>
+    <div class="g2">
+      <div class="kpi click" style="background:#e8f4f7;border-color:#a8d8e3" onclick="openModal('exp')">
+        <div class="tag">📊 تفاعلي</div>
+        <div class="ic">📤</div><div class="lbl">إجمالي صادر</div>
+        <div class="val" style="color:#2a8fa5" id="c-exp">—</div>
+      </div>
+      <div class="kpi click" style="background:#fef9ed;border-color:#f5d78e" onclick="openModal('imp')">
+        <div class="tag" style="background:#c8860a22;color:#c8860a">📊 تفاعلي</div>
+        <div class="ic">📥</div><div class="lbl">إجمالي وارد</div>
+        <div class="val" style="color:#c8860a" id="c-imp">—</div>
+      </div>
+      <div class="kpi click" style="background:#edf7f2;border-color:#a3d9bc" onclick="openModal('genImp')">
+        <div class="tag" style="background:#1a7a4a22;color:#1a7a4a">📊 تفاعلي</div>
+        <div class="ic">🚚</div><div class="lbl">إجمالي بضائع</div>
+        <div class="val" style="color:#1a7a4a" id="c-gen">—</div><div class="sub">طن</div>
+      </div>
+      <div class="kpi click" style="background:#f5eef8;border-color:#c9a8e0" onclick="openModal('trk')">
+        <div class="tag" style="background:#6c348322;color:#6c3483">📊 تفاعلي</div>
+        <div class="ic">🚛</div><div class="lbl">إجمالي شاحنات</div>
+        <div class="val" style="color:#6c3483" id="c-trk">—</div>
+      </div>
+      <div class="kpi click" style="background:#f5f7fa;border-color:#d0dce8" onclick="openModal('roroExp')">
+        <div class="tag">📊 تفاعلي</div>
+        <div class="ic">🚗</div><div class="lbl">إجمالي رو-رو صادر</div>
+        <div class="val" style="color:#546e7a" id="c-roroE">—</div><div class="sub">عربة</div>
+      </div>
+      <div class="kpi click" style="background:#f5f7fa;border-color:#d0dce8" onclick="openModal('roroImp')">
+        <div class="tag">📊 تفاعلي</div>
+        <div class="ic">🚙</div><div class="lbl">إجمالي رو-رو وارد</div>
+        <div class="val" style="color:#546e7a" id="c-roroI">—</div><div class="sub">عربة</div>
+      </div>
+    </div>
+    <div class="g2" style="margin-top:10px">
+      <div class="kpi click" style="background:#f5eef8;border-color:#c9a8e0" onclick="openModal('dep')">
+        <div class="tag" style="background:#6c348322;color:#6c3483">📊 تفاعلي</div>
+        <div class="ic">🚪</div>
+        <div class="lbl">إجمالي حاويات مغادِرة</div>
+        <div class="val" style="color:#6c3483" id="c-dep">—</div>
+        <div class="sub">حاوية — اضغط للتحليل</div>
+      </div>
+      <div class="kpi click" style="background:#edf7f2;border-color:#a3d9bc" onclick="openModal('trk')">
+        <div class="tag" style="background:#1a7a4a22;color:#1a7a4a">📊 تفاعلي</div>
+        <div class="ic">🚛</div>
+        <div class="lbl">متوسط الشاحنات اليومي</div>
+        <div class="val" style="color:#1a7a4a" id="c-avgtrk">—</div>
+        <div class="sub">شاحنة — اضغط للتحليل</div>
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sh" style="border-bottom-color:#c0392b">
+      <div class="ic" style="background:#fdf2f2">🧊</div>
+      <div><div class="ttl">مسار إشغال التبريد</div></div>
+    </div>
+    <div style="font-size:11px;font-weight:700;color:#4a6174;margin-bottom:6px">📊 نسبة الإشغال %</div>
+    <canvas id="ch-cool" style="max-height:180px;margin-bottom:16px"></canvas>
+    <div style="font-size:11px;font-weight:700;color:#4a6174;margin-bottom:6px">📦 عدد الحاويات المبردة</div>
+    <canvas id="ch-cool-count" style="max-height:180px"></canvas>
+  </div>
+  <div class="sec">
+    <div class="sh" style="border-bottom-color:#2a8fa5">
+      <div class="ic" style="background:#e8f4f7">📦</div>
+      <div><div class="ttl">مناولة الحاويات اليومية</div></div>
+    </div>
+    <canvas id="ch-handle" style="max-height:200px"></canvas>
+  </div>
+</div>
+
+<!-- PAGE 2: ANALYSIS -->
+<div class="pg" id="pg2">
+  <div class="sec">
+    <div class="sh" style="border-bottom-color:#2a8fa5">
+      <div class="ic" style="background:#e8f4f7">📈</div>
+      <div><div class="ttl">لوحة التحليل</div><div class="sub">اختر المؤشر</div></div>
+    </div>
+    <div id="m-btns" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px"></div>
+    <div class="g3" id="a-kpis" style="margin-bottom:12px"></div>
+    <canvas id="ch-analysis" style="max-height:200px;margin-bottom:12px"></canvas>
+    <div class="g3" id="a-avgs"></div>
+  </div>
+</div>
+
+<!-- PAGE 3: ENTRY -->
+<div class="pg" id="pg3">
+  <div class="sec">
+    <div class="sh" style="border-bottom-color:#2a8fa5">
+      <div class="ic" style="background:#e8f4f7">➕</div>
+      <div><div class="ttl">إدخال بيانات يوم جديد</div><div class="sub">يُحفظ تلقائياً ويُضاف للتقارير</div></div>
+    </div>
+    <div id="form-wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div>
+    <button onclick="saveDay()" style="width:100%;background:linear-gradient(135deg,#0b3d6b,#1a6fa8);color:#fff;font-family:'Cairo';font-size:14px;font-weight:700;border:none;border-radius:12px;padding:14px;cursor:pointer;margin-top:8px;box-shadow:0 4px 12px rgba(11,61,107,0.3)">💾 حفظ وإضافة للأرشيف</button>
+    <div id="save-ok" style="display:none;background:#edf7f2;border:1.5px solid #a3d9bc;border-radius:10px;padding:12px;margin-top:12px;text-align:center;color:#1a7a4a;font-weight:700">✅ تم الحفظ بنجاح</div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="overlay" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-hdr">
+      <div class="modal-title" id="m-title">—</div>
+      <button class="close-btn" onclick="closeModal()">✕ إغلاق</button>
+    </div>
+    <div class="m-kpis" id="m-kpis"></div>
+    <div class="meta-row" id="m-meta"></div>
+    <div class="ptabs">
+      <button class="ptab active" onclick="setPeriod('daily')">يومي 📅</button>
+      <button class="ptab" onclick="setPeriod('weekly')">أسبوعي 📆</button>
+      <button class="ptab" onclick="setPeriod('forecast')">توقعات 🔮</button>
+    </div>
+    <canvas id="m-chart" style="max-height:190px"></canvas>
+    <div class="mavgs" id="m-avgs"></div>
+    <div class="fbox" id="m-fbox">
+      <div style="font-size:12px;font-weight:800;color:#c8860a;margin-bottom:8px">📋 ملخص التوقعات</div>
+      <div class="fg" id="m-fg"></div>
+      <div id="m-trend" style="font-size:11px;color:#4a6174"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4: PRINT -->
+<div class="pg" id="pg4">
+  <div style="padding:8px">
+    <div style="background:#e8f4f7;border:1.5px solid #a8d8e3;border-radius:12px;padding:12px;margin-bottom:14px;display:flex;align-items:center;gap:10px">
+      <div style="font-size:22px">🖨</div>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#0b3d6b">طباعة التقرير كـ PDF</div>
+        <div style="font-size:11px;color:#4a6174">اضغط "طباعة" ثم اختر "Save as PDF" أو "حفظ كـ PDF" — A4 عمودي</div>
+      </div>
+      <button onclick="window.print()" style="margin-right:auto;background:linear-gradient(135deg,#0b3d6b,#1a6fa8);color:#fff;border:none;border-radius:10px;padding:10px 20px;font-family:'Cairo';font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(11,61,107,0.3)">🖨 طباعة / PDF</button>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <span>الهيئة العامة للموانئ — mawani.gov.sa | 199003</span>
+  <span id="ft-date">ميناء جدة الإسلامي | 2026</span>
+</div>
+
+<script>
+// ── DATA ─────────────────────────────────────
+const BASE=[
+  {d:'7/3',w:1,dpR:0,dpP:0,dpOcc:41,dpTot:23848,rsR:0,rsP:0,rsOcc:55,rsTot:41571,exp:0,imp:0,genImp:0,roroExp:0,roroImp:0,trk:4382,dep:0,vessels:90,vesselsCont:76,vesselsGen:14,expCont:0,tons:155599,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'7/3b',w:1,dpR:732,dpP:37,dpOcc:39,dpTot:22077,rsR:242,rsP:9,rsOcc:53,rsTot:39736,exp:0,imp:0,genImp:0,roroExp:0,roroImp:0,trk:2307,dep:0,vessels:80,vesselsCont:65,vesselsGen:15,expCont:0,tons:104157,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'8/3',w:1,dpR:711,dpP:36,dpOcc:37,dpTot:20953,rsR:234,rsP:9,rsOcc:55,rsTot:41255,exp:0,imp:0,genImp:0,roroExp:0,roroImp:0,trk:3201,dep:0,vessels:84,vesselsCont:66,vesselsGen:18,expCont:0,tons:151688,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'9/3',w:2,dpR:912,dpP:45,dpOcc:39,dpTot:22060,rsR:993,rsP:38,rsOcc:57,rsTot:42738,exp:0,imp:0,genImp:0,roroExp:0,roroImp:0,trk:3276,dep:0,vessels:75,vesselsCont:57,vesselsGen:18,expCont:0,tons:162345,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'10/3',w:2,dpR:1260,dpP:63,dpOcc:40,dpTot:22110,rsR:830,rsP:34,rsOcc:49,rsTot:41906,exp:0,imp:0,genImp:0,roroExp:0,roroImp:0,trk:3564,dep:1419,vessels:87,vesselsCont:69,vesselsGen:18,expCont:0,tons:161036,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'11/3',w:2,dpR:998,dpP:50,dpOcc:40,dpTot:22265,rsR:749,rsP:31,rsOcc:49,rsTot:43420,exp:0,imp:0,genImp:0,roroExp:0,roroImp:0,trk:4077,dep:1945,vessels:86,vesselsCont:66,vesselsGen:20,expCont:0,tons:217474,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'12/3',w:2,dpR:716,dpP:36,dpOcc:39,dpTot:22757,rsR:725,rsP:30,rsOcc:53,rsTot:47541,exp:0,imp:0,genImp:0,roroExp:0,roroImp:0,trk:4384,dep:2048,vessels:82,vesselsCont:66,vesselsGen:16,expCont:0,tons:255552,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'13/3',w:2,dpR:476,dpP:24,dpOcc:40,dpTot:23033,rsR:505,rsP:21,rsOcc:51,rsTot:45773,exp:0,imp:0,genImp:0,roroExp:0,roroImp:0,trk:3848,dep:1945,vessels:84,vesselsCont:67,vesselsGen:17,expCont:0,tons:339031,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'14/3',w:3,dpR:439,dpP:22,dpOcc:40,dpTot:23241,rsR:591,rsP:24,rsOcc:53,rsTot:47440,exp:0,imp:0,genImp:0,roroExp:0,roroImp:0,trk:2276,dep:1176,vessels:85,vesselsCont:70,vesselsGen:15,expCont:0,tons:313187,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'15/3',w:3,dpR:618,dpP:31,dpOcc:41,dpTot:23852,rsR:867,rsP:35,rsOcc:58,rsTot:50095,exp:0,imp:0,genImp:0,roroExp:0,roroImp:0,trk:2896,dep:1387,vessels:74,vesselsCont:59,vesselsGen:15,expCont:0,tons:338665,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'16/3',w:3,dpR:1050,dpP:53,dpOcc:43,dpTot:25157,rsR:946,rsP:39,rsOcc:60,rsTot:51460,exp:0,imp:0,genImp:0,roroExp:0,roroImp:0,trk:3517,dep:1473,vessels:72,vesselsCont:57,vesselsGen:15,expCont:0,tons:338665,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'17/3',w:3,dpR:1134,dpP:49,dpOcc:38,dpTot:22230,rsR:1034,rsP:42,rsOcc:62,rsTot:53436,exp:0,imp:0,genImp:0,roroExp:0,roroImp:0,trk:4526,dep:2429,vessels:75,vesselsCont:60,vesselsGen:15,expCont:0,tons:338665,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'18/3',w:3,dpR:811,dpP:41,dpOcc:38,dpTot:21908,rsR:865,rsP:35,rsOcc:58,rsTot:49958,exp:6011,imp:4965,genImp:12916,roroExp:220,roroImp:221,trk:5101,dep:2559,vessels:66,vesselsCont:51,vesselsGen:15,expCont:0,tons:299709,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'19/3',w:3,dpR:604,dpP:30,dpOcc:38,dpTot:21926,rsR:578,rsP:24,rsOcc:54,rsTot:46524,exp:953,imp:837,genImp:15761,roroExp:68,roroImp:48,trk:5078,dep:2951,vessels:80,vesselsCont:65,vesselsGen:15,expCont:0,tons:268319,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'20/3',w:4,dpR:485,dpP:24,dpOcc:38,dpTot:22372,rsR:742,rsP:30,rsOcc:53,rsTot:47567,exp:4648,imp:2840,genImp:13921,roroExp:31,roroImp:40,trk:4133,dep:2092,vessels:83,vesselsCont:67,vesselsGen:16,expCont:93654,tons:484327,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'21/3',w:4,dpR:974,dpP:49,dpOcc:40,dpTot:22377,rsR:714,rsP:29,rsOcc:58,rsTot:50100,exp:664,imp:477,genImp:13888,roroExp:208,roroImp:211,trk:939,dep:498,vessels:83,vesselsCont:69,vesselsGen:14,expCont:88203,tons:457096,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'22/3',w:4,dpR:909,dpP:46,dpOcc:41,dpTot:22792,rsR:670,rsP:27,rsOcc:58,rsTot:50308,exp:5208,imp:8940,genImp:17526,roroExp:481,roroImp:200,trk:2870,dep:1073,vessels:82,vesselsCont:69,vesselsGen:13,expCont:88203,tons:457096,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'23/3',w:4,dpR:1231,dpP:62,dpOcc:43,dpTot:24216,rsR:632,rsP:26,rsOcc:58,rsTot:49993,exp:1936,imp:2566,genImp:21015,roroExp:402,roroImp:0,trk:3262,dep:1321,vessels:82,vesselsCont:69,vesselsGen:13,expCont:95630,tons:295205,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'24/3',w:4,dpR:1634,dpP:82,dpOcc:41,dpTot:24176,rsR:622,rsP:25,rsOcc:56,rsTot:49544,exp:4886,imp:2850,genImp:29013,roroExp:285,roroImp:56,trk:3171,dep:1506,vessels:84,vesselsCont:69,vesselsGen:15,expCont:95630,tons:295205,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'25/3',w:4,dpR:1465,dpP:74,dpOcc:42,dpTot:24350,rsR:663,rsP:27,rsOcc:54,rsTot:48529,exp:4460,imp:6891,genImp:34776,roroExp:263,roroImp:16,trk:4033,dep:1844,vessels:83,vesselsCont:69,vesselsGen:14,expCont:95630,tons:295205,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'26/3',w:4,dpR:1140,dpP:57,dpOcc:42,dpTot:24596,rsR:1009,rsP:41,rsOcc:57,rsTot:50536,exp:1466,imp:1032,genImp:36887,roroExp:257,roroImp:265,trk:4158,dep:2160,vessels:78,vesselsCont:61,vesselsGen:17,expCont:88203,tons:425601,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'27/3',w:4,dpR:1048,dpP:53,dpOcc:47,dpTot:27140,rsR:988,rsP:40,rsOcc:58,rsTot:49873,exp:4093,imp:3840,genImp:27763,roroExp:0,roroImp:372,trk:4695,dep:2208,vessels:74,vesselsCont:59,vesselsGen:15,expCont:95630,tons:350629,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'28/3',w:5,dpR:1204,dpP:61,dpOcc:48,dpTot:27663,rsR:904,rsP:37,rsOcc:58,rsTot:49923,exp:1392,imp:2166,genImp:33191,roroExp:0,roroImp:1108,trk:3900,dep:1598,vessels:66,vesselsCont:52,vesselsGen:14,expCont:93654,tons:300414,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'29/3',w:5,dpR:1131,dpP:57,dpOcc:49,dpTot:28035,rsR:725,rsP:30,rsOcc:61,rsTot:52768,exp:5125,imp:7463,genImp:29489,roroExp:15,roroImp:683,trk:4722,dep:1898,vessels:71,vesselsCont:59,vesselsGen:12,expCont:95630,tons:295205,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'30/3',w:5,dpR:1419,dpP:71,dpOcc:52,dpTot:29850,rsR:595,rsP:24,rsOcc:55,rsTot:47572,exp:2351,imp:2489,genImp:21835,roroExp:234,roroImp:852,trk:4951,dep:2140,vessels:80,vesselsCont:68,vesselsGen:12,expCont:102417,tons:354625,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'31/3',w:5,dpR:1793,dpP:90,dpOcc:55,dpTot:31896,rsR:619,rsP:25,rsOcc:45,rsTot:39190,exp:10330,imp:3753,genImp:19767,roroExp:207,roroImp:1028,trk:4983,dep:2450,vessels:76,vesselsCont:61,vesselsGen:15,expCont:88203,tons:457096,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'1/4',w:5,dpR:1636,dpP:82,dpOcc:51,dpTot:29339,rsR:862,rsP:35,rsOcc:49,rsTot:42402,exp:4823,imp:2671,genImp:22595,roroExp:317,roroImp:101,trk:4490,dep:1953,vessels:81,vesselsCont:64,vesselsGen:17,expCont:93654,tons:484327,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'2/4',w:5,dpR:1399,dpP:70,dpOcc:52,dpTot:30064,rsR:765,rsP:31,rsOcc:50,rsTot:43267,exp:6845,imp:11031,genImp:16794,roroExp:218,roroImp:905,trk:4490,dep:2519,vessels:82,vesselsCont:67,vesselsGen:15,expCont:103109,tons:515191,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'3/4',w:5,dpR:1312,dpP:66,dpOcc:55,dpTot:31927,rsR:586,rsP:23,rsOcc:51,rsTot:43626,exp:4037,imp:655,genImp:12177,roroExp:89,roroImp:4,trk:5848,dep:3165,vessels:81,vesselsCont:66,vesselsGen:15,expCont:104290,tons:554301,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'4/4',w:5,dpR:1741,dpP:76,dpOcc:55,dpTot:31904,rsR:604,rsP:23,rsOcc:50,rsTot:42722,exp:0,imp:2049,genImp:12982,roroExp:93,roroImp:58,trk:3975,dep:2195,vessels:80,vesselsCont:65,vesselsGen:15,expCont:104290,tons:554301,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'5/4',w:5,dpR:1592,dpP:69,dpOcc:56,dpTot:32072,rsR:571,rsP:22,rsOcc:50,rsTot:42934,exp:5023,imp:5258,genImp:15009,roroExp:235,roroImp:790,trk:4400,dep:1852,vessels:83,vesselsCont:70,vesselsGen:13,expCont:115573,tons:513329,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'6/4',w:5,dpR:1849,dpP:81,dpOcc:56,dpTot:32283,rsR:671,rsP:26,rsOcc:55,rsTot:47559,exp:1354,imp:983,genImp:15310,roroExp:34,roroImp:631,trk:5325,dep:2012,vessels:85,vesselsCont:70,vesselsGen:15,expCont:109990,tons:431046,mptGenOcc:0,mptCarCount:0,mptCarOcc:0,mptCarDel:0},
+  {d:'7/4',w:6,dpR:2145,dpP:94,dpOcc:58,dpTot:33244,rsR:705,rsP:27,rsOcc:58,rsTot:49728,exp:1815,imp:5122,genImp:18215,roroExp:182,roroImp:789,trk:5309,dep:2046,vessels:85,vesselsCont:70,vesselsGen:15,expCont:106099,tons:431046,mptGenOcc:67,mptCarCount:6136,mptCarOcc:41,mptCarDel:0},
+  {d:'8/4',w:6,dpR:1833,dpP:80,dpOcc:59,dpTot:34029,rsR:710,rsP:27,rsOcc:59,rsTot:50503,exp:1590,imp:2892,genImp:19026,roroExp:178,roroImp:1392,trk:5764,dep:2492,vessels:86,vesselsCont:71,vesselsGen:15,expCont:114270,tons:476551,mptGenOcc:65,mptCarCount:4339,mptCarOcc:29,mptCarDel:3189},
+  {d:'9/4',w:6,dpR:1622,dpP:71,dpOcc:61,dpTot:34998,rsR:745,rsP:29,rsOcc:57,rsTot:49546,exp:4357,imp:7589,genImp:16508,roroExp:80,roroImp:1779,trk:5988,dep:2731,vessels:81,vesselsCont:65,vesselsGen:16,expCont:111304,tons:539639,mptGenOcc:69,mptCarCount:6480,mptCarOcc:44,mptCarDel:0},
+  {d:'10/4',w:6,dpR:1870,dpP:82,dpOcc:63,dpTot:36264,rsR:676,rsP:26,rsOcc:58,rsTot:49924,exp:2710,imp:2252,genImp:18245,roroExp:158,roroImp:1749,trk:5485,dep:2729,vessels:73,vesselsCont:60,vesselsGen:13,expCont:101514,tons:390709,mptGenOcc:66,mptCarCount:5683,mptCarOcc:38,mptCarDel:2546},
+  {d:'11/4',w:6,dpR:1774,dpP:77,dpOcc:62,dpTot:35788,rsR:642,rsP:25,rsOcc:57,rsTot:49183,exp:5014,imp:5050,genImp:16757,roroExp:176,roroImp:1076,trk:3622,dep:1866,vessels:76,vesselsCont:63,vesselsGen:13,expCont:109780,tons:390709,mptGenOcc:66,mptCarCount:5234,mptCarOcc:37,mptCarDel:1525},
+  {d:'12/4',w:7,dpR:1788,dpP:78,dpOcc:63,dpTot:36256,rsR:700,rsP:27,rsOcc:62,rsTot:53396,exp:1508,imp:655,genImp:21864,roroExp:107,roroImp:2873,trk:4765,dep:1992,vessels:74,vesselsCont:60,vesselsGen:14,expCont:95760,tons:350408,mptGenOcc:68,mptCarCount:6981,mptCarOcc:47,mptCarDel:1126},
+  {d:'13/4',w:7,dpR:1929,dpP:84,dpOcc:62,dpTot:35996,rsR:995,rsP:39,rsOcc:69,rsTot:59455,exp:3396,imp:1757,genImp:25463,roroExp:142,roroImp:1990,trk:5348,dep:2153,vessels:89,vesselsCont:73,vesselsGen:16,expCont:106715,tons:382588,mptGenOcc:68,mptCarCount:6347,mptCarOcc:43,mptCarDel:2624},
+  {d:'14/4',w:7,dpR:1959,dpP:85,dpOcc:59,dpTot:33981,rsR:1154,rsP:45,rsOcc:72,rsTot:61990,exp:4621,imp:10425,genImp:21495,roroExp:139,roroImp:1993,trk:5486,dep:2065,vessels:81,vesselsCont:64,vesselsGen:17,expCont:107469,tons:310380,mptGenOcc:69,mptCarCount:6491,mptCarOcc:44,mptCarDel:1849},
+  {d:'15/4',w:7,dpR:1675,dpP:73,dpOcc:59,dpTot:31976,rsR:1091,rsP:42,rsOcc:69,rsTot:59938,exp:8547,imp:9840,genImp:22367,roroExp:67,roroImp:1964,trk:5470,dep:2655,vessels:69,vesselsCont:50,vesselsGen:19,expCont:86727,tons:339624,mptGenOcc:69,mptCarCount:6549,mptCarOcc:44,mptCarDel:1906},
+  {d:'16/4',w:8,dpR:1362,dpP:60,dpOcc:61,dpTot:35112,rsR:970,rsP:38,rsOcc:71,rsTot:61030,exp:8547,imp:9840,genImp:30923,roroExp:103,roroImp:1707,trk:6471,dep:3396,vessels:69,vesselsCont:49,vesselsGen:20,expCont:95486,tons:286629,mptGenOcc:66,mptCarCount:9129,mptCarOcc:61,mptCarDel:0},
+  {d:'17/4',w:8,dpR:1588,dpP:69,dpOcc:64,dpTot:37091,rsR:822,rsP:32,rsOcc:70,rsTot:60199,exp:1415,imp:6360,genImp:29720,roroExp:74,roroImp:705,trk:5957,dep:3330,vessels:68,vesselsCont:48,vesselsGen:20,expCont:102191,tons:286629,mptGenOcc:66,mptCarCount:6699,mptCarOcc:45,mptCarDel:3135},
+  {d:'18/4',w:8,dpR:1582,dpP:69,dpOcc:67,dpTot:38633,rsR:764,rsP:30,rsOcc:68,rsTot:58724,exp:3430,imp:4733,genImp:28174,roroExp:201,roroImp:1467,trk:4448,dep:2866,vessels:61,vesselsCont:42,vesselsGen:19,expCont:96289,tons:279404,mptGenOcc:69,mptCarCount:9343,mptCarOcc:49,mptCarDel:0},
+  {d:'19/4',w:8,dpR:1513,dpP:66,dpOcc:71,dpTot:40798,rsR:686,rsP:27,rsOcc:67,rsTot:57841,exp:6997,imp:5452,genImp:29312,roroExp:611,roroImp:423,trk:5989,dep:2254,vessels:75,vesselsCont:54,vesselsGen:21,expCont:96537,tons:268757,mptGenOcc:71,mptCarCount:8589,mptCarOcc:58,mptCarDel:1177},
+  {d:'20/4',w:9,dpR:2089,dpP:91,dpOcc:75,dpTot:43260,rsR:718,rsP:28,rsOcc:70,rsTot:60512,exp:1952,imp:3409,genImp:30256,roroExp:143,roroImp:308,trk:6261,dep:2403,vessels:81,vesselsCont:61,vesselsGen:20,expCont:94842,tons:282341,mptGenOcc:71,mptCarCount:5597,mptCarOcc:38,mptCarDel:3300},
+  {d:'21/4',w:9,dpR:2063,dpP:90,dpOcc:73,dpTot:42283,rsR:1220,rsP:47,rsOcc:72,rsTot:61692,exp:1183,imp:2749,genImp:31866,roroExp:725,roroImp:49,trk:6252,dep:2445,vessels:73,vesselsCont:53,vesselsGen:20,expCont:79710,tons:289444,mptGenOcc:68,mptCarCount:8358,mptCarOcc:56,mptCarDel:0},
+  {d:'22/4',w:9,dpR:1905,dpP:83,dpOcc:73,dpTot:41878,rsR:1356,rsP:52,rsOcc:72,rsTot:62153,exp:4869,imp:6731,genImp:30862,roroExp:284,roroImp:95,trk:5817,dep:3245,vessels:81,vesselsCont:59,vesselsGen:22,expCont:96806,tons:347303,mptGenOcc:71,mptCarCount:7818,mptCarOcc:53,mptCarDel:635},
+  {d:'23/4',w:9,dpR:2176,dpP:95,dpOcc:80,dpTot:45907,rsR:1399,rsP:54,rsOcc:74,rsTot:64170,exp:10015,imp:7832,genImp:33812,roroExp:183,roroImp:1135,trk:6475,dep:3168,vessels:86,vesselsCont:64,vesselsGen:22,expCont:104893,tons:347303,mptGenOcc:71,mptCarCount:9429,mptCarOcc:63,mptCarDel:0},
+  {d:'24/4',w:10,dpR:1959,dpP:85,dpOcc:75,dpTot:43362,rsR:1351,rsP:52,rsOcc:77,rsTot:66180,exp:2958,imp:2847,genImp:31836,roroExp:21,roroImp:1450,trk:8144,dep:3197,vessels:77,vesselsCont:56,vesselsGen:21,expCont:99033,tons:290953,mptGenOcc:76,mptCarCount:9009,mptCarOcc:60,mptCarDel:1870},
+  {d:'25/4',w:10,dpR:1853,dpP:81,dpOcc:74,dpTot:42509,rsR:1322,rsP:51,rsOcc:73,rsTot:62656,exp:7846,imp:6144,genImp:36811,roroExp:108,roroImp:1384,trk:6208,dep:3382,vessels:80,vesselsCont:58,vesselsGen:22,expCont:104674,tons:313263,mptGenOcc:78,mptCarCount:9350,mptCarOcc:62,mptCarDel:1043},
+  {d:'26/4',w:10,dpR:1806,dpP:79,dpOcc:75,dpTot:43180,rsR:1340,rsP:52,rsOcc:72,rsTot:61887,exp:9545,imp:2516,genImp:35377,roroExp:189,roroImp:1440,trk:5744,dep:2859,vessels:68,vesselsCont:48,vesselsGen:20,expCont:88330,tons:300952,mptGenOcc:80,mptCarCount:11454,mptCarOcc:77,mptCarDel:0},
+  {d:'27/4',w:10,dpR:2067,dpP:90,dpOcc:77,dpTot:44523,rsR:1288,rsP:50,rsOcc:73,rsTot:63117,exp:7504,imp:9192,genImp:29143,roroExp:51,roroImp:1889,trk:5895,dep:2803,vessels:68,vesselsCont:49,vesselsGen:19,expCont:86537,tons:222959,mptGenOcc:82,mptCarCount:12204,mptCarOcc:82,mptCarDel:1139},
+  {d:'28/4',w:11,dpR:2173,dpP:95,dpOcc:77,dpTot:44325,rsR:1224,rsP:47,rsOcc:72,rsTot:61780,exp:4518,imp:5363,genImp:31861,roroExp:143,roroImp:1893,trk:6185,dep:2983,vessels:74,vesselsCont:55,vesselsGen:19,expCont:114691,tons:222959,mptGenOcc:82,mptCarCount:12156,mptCarOcc:82,mptCarDel:1941},
+  {d:'29/4',w:11,dpR:2001,dpP:87,dpOcc:77,dpTot:44658,rsR:1186,rsP:46,rsOcc:73,rsTot:63066,exp:4465,imp:4824,genImp:29537,roroExp:225,roroImp:1808,trk:7920,dep:3353,vessels:72,vesselsCont:52,vesselsGen:20,expCont:104772,tons:194961,mptGenOcc:79,mptCarCount:10184,mptCarOcc:68,mptCarDel:3780},
+  {d:'30/4',w:11,dpR:2098,dpP:92,dpOcc:79,dpTot:45311,rsR:1347,rsP:52,rsOcc:74,rsTot:64127,exp:153,imp:525,genImp:30588,roroExp:279,roroImp:1866,trk:6164,dep:3294,vessels:75,vesselsCont:55,vesselsGen:20,expCont:101682,tons:310538,mptGenOcc:79,mptCarCount:12050,mptCarOcc:81,mptCarDel:0},
+  {d:'1/5',w:12,dpR:2252,dpP:98,dpOcc:79,dpTot:45820,rsR:1513,rsP:59,rsOcc:74,rsTot:63673,exp:4198,imp:6824,genImp:28324,roroExp:600,roroImp:1346,trk:6587,dep:2793,vessels:67,vesselsCont:44,vesselsGen:23,expCont:93248,tons:332002,mptGenOcc:77,mptCarCount:12160,mptCarOcc:81,mptCarDel:1236},
+  {d:'2/5',w:12,dpR:2146,dpP:94,dpOcc:78,dpTot:44865,rsR:1543,rsP:60,rsOcc:73,rsTot:62590,exp:8154,imp:6565,genImp:21281,roroExp:314,roroImp:1537,trk:5522,dep:3042,vessels:64,vesselsCont:42,vesselsGen:22,expCont:91307,tons:334861,mptGenOcc:78,mptCarCount:12090,mptCarOcc:81,mptCarDel:1607},
+  {d:'3/5',w:12,dpR:2150,dpP:94,dpOcc:80,dpTot:45869,rsR:1638,rsP:63,rsOcc:72,rsTot:61757,exp:5537,imp:4268,genImp:17547,roroExp:273,roroImp:1668,trk:6393,dep:2953,vessels:88,vesselsCont:66,vesselsGen:22,expCont:108591,tons:344172,mptGenOcc:81,mptCarCount:11688,mptCarOcc:78,mptCarDel:2070},
+  {d:'4/5',w:13,dpR:2147,dpP:94,dpOcc:74,dpTot:47087,rsR:2040,rsP:79,rsOcc:76,rsTot:65681,exp:6674,imp:3286,genImp:18560,roroExp:273,roroImp:1458,trk:5554,dep:3234,vessels:93,vesselsCont:68,vesselsGen:25,expCont:108814,tons:339389,mptGenOcc:79,mptCarCount:10717,mptCarOcc:72,mptCarDel:2429},
+  {d:'5/5',w:13,dpR:2258,dpP:99,dpOcc:75,dpTot:47979,rsR:1926,rsP:75,rsOcc:77,rsTot:67490,exp:2108,imp:5262,genImp:16255,roroExp:217,roroImp:1795,trk:5602,dep:2961,vessels:91,vesselsCont:65,vesselsGen:26,expCont:107481,tons:347324,mptGenOcc:79,mptCarCount:11100,mptCarOcc:74,mptCarDel:1412},
+  {d:'6/5',w:13,dpR:2291,dpP:98,dpOcc:75,dpTot:47820,rsR:1776,rsP:69,rsOcc:77,rsTot:67874,exp:4381,imp:7997,genImp:14129,roroExp:22,roroImp:1734,trk:6191,dep:3268,vessels:93,vesselsCont:68,vesselsGen:25,expCont:116859,tons:366308,mptGenOcc:77,mptCarCount:11029,mptCarOcc:74,mptCarDel:1805},
+  {d:'8/5',w:14,dpR:2151,dpP:92,dpOcc:79,dpTot:50038,rsR:1394,rsP:54,rsOcc:77,rsTot:67588,exp:1857,imp:5254,genImp:11952,roroExp:168,roroImp:431,trk:5358,dep:3316,vessels:78,vesselsCont:54,vesselsGen:24,expCont:107679,tons:367380,mptGenOcc:80,mptCarCount:12600,mptCarOcc:84,mptCarDel:0},
+  {d:'9/5',w:14,dpR:2295,dpP:99,dpOcc:79,dpTot:50606,rsR:1392,rsP:54,rsOcc:73,rsTot:64322,exp:1873,imp:2156,genImp:13438,roroExp:170,roroImp:1171,trk:4927,dep:3161,vessels:69,vesselsCont:46,vesselsGen:23,expCont:83212,tons:363640,mptGenOcc:80,mptCarCount:12600,mptCarOcc:84,mptCarDel:1171},
+  {d:'10/5',w:14,dpR:2249,dpP:97,dpOcc:81,dpTot:51303,rsR:1395,rsP:54,rsOcc:72,rsTot:63792,exp:4889,imp:3116,genImp:11907,roroExp:106,roroImp:554,trk:4927,dep:2567,vessels:70,vesselsCont:45,vesselsGen:25,expCont:92106,tons:418368,mptGenOcc:84,mptCarCount:10982,mptCarOcc:74,mptCarDel:2172},
+  {d:'11/5',w:14,dpR:2114,dpP:91,dpOcc:92,dpTot:51417,rsR:1463,rsP:57,rsOcc:75,rsTot:65721,exp:4685,imp:4271,genImp:13626,roroExp:107,roroImp:1447,trk:6012,dep:2607,vessels:62,vesselsCont:38,vesselsGen:24,expCont:80495,tons:418323,mptGenOcc:86,mptCarCount:11695,mptCarOcc:78,mptCarDel:734},
+  {d:'12/5',w:14,dpR:2066,dpP:89,dpOcc:92,dpTot:51016,rsR:1483,rsP:57,rsOcc:77,rsTot:68185,exp:1984,imp:1561,genImp:13779,roroExp:156,roroImp:923,trk:5564,dep:2560,vessels:66,vesselsCont:41,vesselsGen:25,expCont:94480,tons:417902,mptGenOcc:83,mptCarCount:12159,mptCarOcc:81,mptCarDel:459},
+];
+const CAP={rsYard:88013,rsCool:2584,dpYard:63704,dpCool:3620};
+let HIST=[...BASE];
+try{const s=localStorage.getItem('mawani-v4');if(s){const ex=JSON.parse(s);HIST=[...BASE,...ex];}}catch(e){}
+
+// ── HELPERS ──────────────────────────────────
+const N=v=>typeof v==='number'?v.toLocaleString('en-US'):v;
+const pc=p=>p>=75?'#c0392b':p>=50?'#c8860a':'#1a7a4a';
+function avgV(arr,k){return Math.round(arr.reduce((a,r)=>a+(r[k]||0),0)/arr.length);}
+function mxV(arr,k){return Math.max(...arr.map(r=>r[k]||0));}
+function mnV(arr,k){return Math.min(...arr.map(r=>r[k]||0));}
+function trLine(arr,k){
+  const n=arr.length,xs=arr.map((_,i)=>i),ys=arr.map(r=>r[k]||0);
+  const mx=xs.reduce((a,b)=>a+b)/n,my=ys.reduce((a,b)=>a+b)/n;
+  const num=xs.reduce((a,x,i)=>a+(x-mx)*(ys[i]-my),0);
+  const den=xs.reduce((a,x)=>a+(x-mx)**2,0)||1;
+  const sl=num/den,ic=my-sl*mx;
+  return{slope:sl,predict:i=>Math.max(0,Math.round(sl*i+ic))};
+}
+function set(id,v){const el=document.getElementById(id);if(el)el.textContent=v;}
+function setW(id,w,c){const el=document.getElementById(id);if(el){el.style.width=w+'%';if(c)el.style.background=c;}}
+
+// ── RENDER 24H ───────────────────────────────
+function render24(){
+  const t=HIST[HIST.length-1];
+  set('hdr-date',t.d+' | 2026');
+  set('ft-date','ميناء جدة الإسلامي | '+t.d+' | 2026');
+  set('v-exp',N(t.exp)); set('v-imp',N(t.imp));
+  set('v-gen',N(t.genImp));
+  set('v-roroExp',N(t.roroExp)); set('v-roroImp',N(t.roroImp));
+  const tot=(t.exp||0)+(t.imp||0);
+  set('v-total',N(tot));
+  set('v-total-sub','📤 '+N(t.exp)+' | 📥 '+N(t.imp));
+  set('v-trk',N(t.trk)); set('v-dep',N(t.dep));
+  // ===== نسبة الصادر إلى الوارد =====
+  function ratioColor(r){return r>=1.1?'#1a7a4a':r>=0.95?'#c8860a':'#c0392b';}
+  function ratioLbl(r,e,i){const d=e-i;return r>=1.0?'صادر أكثر +'+N(Math.abs(d)):'وارد أكثر −'+N(Math.abs(d));}
+  function ratioBarPct(r){return Math.min(Math.round(r*50),100);}
+  function setRatio(prefix, ratio, exp, imp){
+    const d=exp-imp;
+    const col=ratioColor(ratio);
+    const el=document.getElementById('v-ratio-'+prefix);
+    const nlEl=document.getElementById('v-ratio-'+prefix+'-nums');
+    const lEl=document.getElementById('v-ratio-'+prefix+'-lbl');
+    const fEl=document.getElementById('v-ratio-'+prefix+'-fill');
+    if(el){el.textContent=ratio.toFixed(2)+'x';el.style.color=col;}
+    if(nlEl){nlEl.textContent='📤 '+N(exp)+' | 📥 '+N(imp);}
+    if(lEl){lEl.textContent=ratioLbl(ratio,exp,imp);lEl.style.color=col;}
+    if(fEl){fEl.style.width=ratioBarPct(ratio)+'%';fEl.style.background=col;}
+  }
+  // اليوم
+  const dR=t.imp>0?t.exp/t.imp:0;
+  setRatio('day',dR,t.exp,t.imp);
+  // الأسبوع
+  const wDays=BASE.filter(r=>r.w===t.w&&r.d!=='7/3b'&&r.exp>0&&r.imp>0);
+  const wE=wDays.reduce((s,r)=>s+r.exp,0),wI=wDays.reduce((s,r)=>s+r.imp,0);
+  const wR=wI>0?wE/wI:0;
+  setRatio('week',wR,wE,wI);
+  // التراكمي
+  const allV=BASE.filter(r=>r.exp>0&&r.imp>0&&r.d!=='7/3b');
+  const cumE=allV.reduce((s,r)=>s+r.exp,0),cumI=allV.reduce((s,r)=>s+r.imp,0);
+  const cumR=cumI>0?cumE/cumI:0;
+  setRatio('cum',cumR,cumE,cumI);
+  // حفظ للـ modal
+  window._ratioData={day:{r:dR,e:t.exp,i:t.imp,d:t.d},week:{r:wR,e:wE,i:wI,days:wDays},cum:{r:cumR,e:cumE,i:cumI,days:allV}};
+  set('v-vessels',N(t.vessels));
+  set('v-vesselsCont',N(t.vesselsCont||'—'));
+  set('v-vesselsGen',N(t.vesselsGen||'—'));
+  set('v-expCont',N(t.expCont||'—'));
+  set('v-tons',N(t.tons||'—'));
+  // RSGT
+  set('v-rsTot',N(t.rsTot)); set('v-rsOcc','إشغال: '+t.rsOcc+'%');
+  set('v-rsR',N(t.rsR)); set('v-rsP','إشغال: '+t.rsP+'%');
+  const rsy=Math.round(t.rsTot/CAP.rsYard*100);
+  set('p-rsyard-t',rsy+'%'); setW('p-rsyard',rsy,'#2a8fa5');
+  const rsc=Math.round(t.rsR/CAP.rsCool*100);
+  set('p-rscool-t',rsc+'%'); setW('p-rscool',rsc,pc(rsc));
+  // DPW
+  set('v-dpTot',N(t.dpTot)); set('v-dpOcc','إشغال: '+t.dpOcc+'%');
+  set('v-dpR',N(t.dpR)); set('v-dpP','إشغال: '+t.dpP+'%');
+  const dpy=Math.round(t.dpTot/CAP.dpYard*100);
+  set('p-dpyard-t',dpy+'%'); setW('p-dpyard',dpy,'#c8860a');
+  const dpc=Math.round(t.dpR/CAP.dpCool*100);
+  set('p-dpcool-t',dpc+'%'); setW('p-dpcool',dpc,pc(dpc));
+  document.getElementById('dpw-alert').style.display=t.dpP>=75?'block':'none';
+  // MPT
+  if(t.mptGenOcc){
+    set('v-mptGenOcc',t.mptGenOcc);
+    set('v-mptGenFree',100-t.mptGenOcc);
+    set('v-mptGenOcc-t',t.mptGenOcc+'%');
+    setW('pb-mptGen',t.mptGenOcc,pc(t.mptGenOcc));
+  }
+  if(t.mptCarCount){
+    set('v-mptCarCount',N(t.mptCarCount));
+    set('v-mptCarOcc',t.mptCarOcc);
+    set('v-mptCarOcc-t',t.mptCarOcc+'%');
+    setW('pb-mptCar',t.mptCarOcc,pc(t.mptCarOcc));
+  }
+}
+
+// ── CHARTS ───────────────────────────────────
+let chCool=null,chCoolCount=null,chHandle=null,chAnal=null;
+const chartOpts={responsive:true,maintainAspectRatio:true,
+  plugins:{legend:{labels:{font:{family:'Cairo',size:10},color:'#4a6174'}}},
+  scales:{x:{ticks:{color:'#7a95a8',font:{family:'Cairo',size:9}},grid:{color:'#e8eef5'}},
+          y:{ticks:{color:'#7a95a8',font:{family:'Cairo',size:9}},grid:{color:'#e8eef5'}}}};
+
+function renderCum(){
+  const cum=HIST.reduce((a,r)=>({
+    exp:a.exp+r.exp,imp:a.imp+r.imp,gen:a.gen+(r.genImp||0),
+    roroE:a.roroE+(r.roroExp||0),roroI:a.roroI+(r.roroImp||0),
+    trk:a.trk+(r.trk||0),dep:a.dep+(r.dep||0)
+  }),{exp:0,imp:0,gen:0,roroE:0,roroI:0,trk:0,dep:0});
+  set('cum-period',HIST[0].d+' – '+HIST[HIST.length-1].d+' | '+HIST.length+' يوم');
+  set('c-exp',N(cum.exp)); set('c-imp',N(cum.imp));
+  set('c-gen',N(cum.gen)); set('c-trk',N(cum.trk));
+  set('c-roroE',N(cum.roroE)); set('c-roroI',N(cum.roroI));
+  set('c-dep',N(cum.dep));
+  set('c-avgtrk',N(Math.round(cum.trk/HIST.length)));
+  const L=HIST.map(r=>r.d);
+  if(chCool){chCool.destroy();chCool=null;}
+  if(chCoolCount){chCoolCount.destroy();chCoolCount=null;}
+  if(chHandle){chHandle.destroy();chHandle=null;}
+  // Chart 1: نسبة الإشغال %
+  chCool=new Chart(document.getElementById('ch-cool'),{type:'line',data:{labels:L,datasets:[
+    {label:'DP World %',data:HIST.map(r=>r.dpP),borderColor:'#c0392b',tension:.3,pointRadius:3,fill:false,borderWidth:2.5,pointBackgroundColor:'#c0392b'},
+    {label:'RSGT %',data:HIST.map(r=>r.rsP),borderColor:'#2a8fa5',tension:.3,pointRadius:3,fill:false,borderWidth:2.5,pointBackgroundColor:'#2a8fa5'}
+  ]},options:{...chartOpts,scales:{
+    x:{ticks:{color:'#7a95a8',font:{family:'Cairo',size:9}},grid:{color:'#e8eef5'}},
+    y:{ticks:{color:'#7a95a8',font:{family:'Cairo',size:9},callback:v=>v+'%'},grid:{color:'#e8eef5'},max:100,min:0}
+  }}});
+  // Chart 2: عدد الحاويات المبردة
+  if(chCoolCount){chCoolCount.destroy();chCoolCount=null;}
+  chCoolCount=new Chart(document.getElementById('ch-cool-count'),{type:'bar',data:{labels:L,datasets:[
+    {label:'DP World حاويات',data:HIST.map(r=>r.dpR),backgroundColor:'rgba(192,57,43,0.7)',borderRadius:4,maxBarThickness:18},
+    {label:'RSGT حاويات',data:HIST.map(r=>r.rsR),backgroundColor:'rgba(42,143,165,0.7)',borderRadius:4,maxBarThickness:18}
+  ]},options:chartOpts});
+  chHandle=new Chart(document.getElementById('ch-handle'),{type:'bar',data:{labels:L,datasets:[
+    {label:'صادر',data:HIST.map(r=>r.exp),backgroundColor:'rgba(42,143,165,0.75)',borderRadius:4,maxBarThickness:20},
+    {label:'وارد',data:HIST.map(r=>r.imp),backgroundColor:'rgba(200,134,10,0.75)',borderRadius:4,maxBarThickness:20}
+  ]},options:chartOpts});
+}
+
+// ── ANALYSIS ─────────────────────────────────
+const METRICS=[
+  {key:'trk',label:'🚛 الشاحنات',unit:'شاحنة',color:'#1a7a4a'},
+  {key:'exp',label:'📤 صادر',unit:'حاوية',color:'#2a8fa5'},
+  {key:'imp',label:'📥 وارد',unit:'حاوية',color:'#c8860a'},
+  {key:'dep',label:'🚪 مغادِرة',unit:'حاوية',color:'#6c3483'},
+  {key:'genImp',label:'🚚 بضائع',unit:'طن',color:'#1a7a4a'},
+  {key:'roroExp',label:'🚗 رو-رو صادر',unit:'عربة',color:'#546e7a'},
+  {key:'roroImp',label:'🚙 رو-رو وارد',unit:'عربة',color:'#546e7a'},
+  {key:'dpP',label:'🧊 تبريد DPW',unit:'%',color:'#c0392b'},
+  {key:'rsP',label:'🧊 تبريد RSGT',unit:'%',color:'#2a8fa5'},
+  {key:'vessels',label:'🚢 السفن',unit:'سفينة',color:'#0b3d6b'},
+];
+let selM='trk';
+function renderAnalysis(){
+  const mb=document.getElementById('m-btns');
+  mb.innerHTML='';
+  METRICS.forEach(m=>{
+    const b=document.createElement('button');
+    b.textContent=m.label;
+    const active=selM===m.key;
+    b.style.cssText=`padding:6px 12px;border:1.5px solid ${active?m.color:'#d0dce8'};border-radius:20px;background:${active?m.color+'18':'#fff'};color:${active?m.color:'#4a6174'};font-family:Cairo;font-size:11px;cursor:pointer;font-weight:${active?700:400}`;
+    b.onclick=()=>{selM=m.key;renderAnalysis();};
+    mb.appendChild(b);
+  });
+  const m=METRICS.find(x=>x.key===selM);
+  const a=avgV(HIST,m.key),pk=mxV(HIST,m.key),lw=mnV(HIST,m.key);
+  document.getElementById('a-kpis').innerHTML=`
+    <div style="background:#e8f4f7;border:1.5px solid #a8d8e3;border-radius:10px;padding:11px;text-align:center"><div style="font-size:9px;color:#4a6174;margin-bottom:3px">📊 المتوسط</div><div style="font-size:20px;font-weight:900;color:#2a8fa5">${N(a)}</div><div style="font-size:9px;color:#7a95a8">${m.unit}</div></div>
+    <div style="background:#fdf2f2;border:1.5px solid #f5c0bb;border-radius:10px;padding:11px;text-align:center"><div style="font-size:9px;color:#4a6174;margin-bottom:3px">🔺 الذروة</div><div style="font-size:20px;font-weight:900;color:#c0392b">${N(pk)}</div><div style="font-size:9px;color:#7a95a8">${m.unit}</div></div>
+    <div style="background:#edf7f2;border:1.5px solid #a3d9bc;border-radius:10px;padding:11px;text-align:center"><div style="font-size:9px;color:#4a6174;margin-bottom:3px">🔻 الأدنى</div><div style="font-size:20px;font-weight:900;color:#1a7a4a">${N(lw)}</div><div style="font-size:9px;color:#7a95a8">${m.unit}</div></div>
+  `;
+  if(chAnal){chAnal.destroy();chAnal=null;}
+  chAnal=new Chart(document.getElementById('ch-analysis'),{type:'bar',data:{labels:HIST.map(r=>r.d),datasets:[{label:m.label,data:HIST.map(r=>r[m.key]||0),backgroundColor:m.color+'99',borderRadius:4,maxBarThickness:25}]},options:{...chartOpts,plugins:{legend:{display:false}}}});
+  document.getElementById('a-avgs').innerHTML=`
+    <div class="mavg"><div class="l">المتوسط اليومي</div><div class="v" style="color:${m.color}">${N(a)}</div><div style="font-size:9px;color:#7a95a8">${m.unit}</div></div>
+    <div class="mavg"><div class="l">تقدير أسبوعي</div><div class="v" style="color:${m.color}">${N(a*7)}</div><div style="font-size:9px;color:#7a95a8">${m.unit}</div></div>
+    <div class="mavg"><div class="l">تقدير شهري</div><div class="v" style="color:${m.color}">${N(a*30)}</div><div style="font-size:9px;color:#7a95a8">${m.unit}</div></div>
+  `;
+}
+
+// ── MODAL ─────────────────────────────────────
+let mChart=null,mKey='',mPeriod='daily';
+const ALL_M=[...METRICS,
+  {key:'total',label:'📊 إجمالي المناولة',unit:'حاوية',color:'#6c3483'},
+  {key:'rsTot',label:'🏗 RSGT حاويات',unit:'حاوية',color:'#2a8fa5'},
+  {key:'dpTot',label:'🏗 DPW حاويات',unit:'حاوية',color:'#c8860a'},
+  {key:'dpP',label:'🧊 تبريد DPW',unit:'%',color:'#c0392b'},
+  {key:'rsP',label:'🧊 تبريد RSGT',unit:'%',color:'#2a8fa5'},
+  {key:'mptGenOcc',label:'🏭 إشغال بضائع MPT',unit:'%',color:'#1a7a4a'},
+  {key:'mptCarOcc',label:'🚗 إشغال سيارات MPT',unit:'%',color:'#1a7a4a'},
+  {key:'mptCarCount',label:'🚗 عدد سيارات MPT',unit:'سيارة',color:'#1a7a4a'},
+];
+
+function getData(k){return HIST.map(r=>({...r,total:(r.exp||0)+(r.imp||0)}));}
+
+function openModal(k){
+  mKey=k; mPeriod='daily';
+  document.querySelectorAll('.ptab').forEach((b,i)=>b.classList.toggle('active',i===0));
+  buildModal();
+  document.getElementById('overlay').classList.add('on');
+}
+function closeModal(){
+  document.getElementById('overlay').classList.remove('on');
+  if(mChart){mChart.destroy();mChart=null;}
+}
+function setPeriod(p){
+  mPeriod=p;
+  document.querySelectorAll('.ptab').forEach((b,i)=>b.classList.toggle('active',['daily','weekly','forecast'][i]===p));
+  buildChart();
+}
+function buildModal(){
+  const m=ALL_M.find(x=>x.key===mKey)||{key:mKey,label:mKey,unit:'',color:'#2a8fa5'};
+  const data=getData(mKey);
+  const vals=data.map(r=>r[mKey]||0);
+  const a=Math.round(vals.reduce((s,v)=>s+v,0)/vals.length);
+  const pk=Math.max(...vals),lw=Math.min(...vals);
+  const pkD=data[vals.indexOf(pk)]?.d||'—',lwD=data[vals.indexOf(lw)]?.d||'—';
+  const tr=trLine(data,mKey);
+  const tDir=tr.slope>5?'📈 تصاعدي':tr.slope<-5?'📉 تنازلي':'➡️ مستقر';
+  set('m-title',m.label);
+  document.getElementById('m-title').style.color=m.color;
+  document.getElementById('m-kpis').innerHTML=`
+    <div class="mk" style="background:#e8f4f7;border-color:#a8d8e3"><div class="i">📊</div><div class="l">المتوسط</div><div class="v" style="color:#2a8fa5">${N(a)}</div></div>
+    <div class="mk" style="background:#fdf2f2;border-color:#f5c0bb"><div class="i">🔺</div><div class="l">الذروة</div><div class="v" style="color:#c0392b">${N(pk)}</div></div>
+    <div class="mk" style="background:#edf7f2;border-color:#a3d9bc"><div class="i">🔻</div><div class="l">الأدنى</div><div class="v" style="color:#1a7a4a">${N(lw)}</div></div>
+    <div class="mk" style="background:#fef9ed;border-color:#f5d78e"><div class="i">${tDir.split(' ')[0]}</div><div class="l">الاتجاه</div><div class="v" style="color:#c8860a;font-size:10px">${tDir.split(' ').slice(1).join(' ')}</div></div>
+  `;
+  document.getElementById('m-meta').innerHTML=
+    `<span>🔺 ذروة: <b>${pkD}</b></span><span>🔻 أدنى: <b>${lwD}</b></span>`+
+    `<span>📅 توقع غداً: <b style="color:#0b3d6b">${N(tr.predict(data.length))} ${m.unit}</b></span>`;
+  document.getElementById('m-avgs').innerHTML=`
+    <div class="mavg"><div class="l">يومي</div><div class="v" style="color:${m.color}">${N(a)}</div></div>
+    <div class="mavg"><div class="l">أسبوعي</div><div class="v" style="color:${m.color}">${N(a*7)}</div></div>
+    <div class="mavg"><div class="l">شهري</div><div class="v" style="color:${m.color}">${N(a*30)}</div></div>
+  `;
+  buildChart();
+}
+function buildChart(){
+  if(mChart){mChart.destroy();mChart=null;}
+  const m=ALL_M.find(x=>x.key===mKey)||{key:mKey,label:mKey,unit:'',color:'#2a8fa5'};
+  const data=getData(mKey);
+  const tr=trLine(data,mKey);
+  const opts={...chartOpts,plugins:{legend:{display:false}}};
+  const optsLeg={...chartOpts};
+  document.getElementById('m-fbox').style.display='none';
+
+  if(mPeriod==='daily'){
+    mChart=new Chart(document.getElementById('m-chart'),{type:'bar',
+      data:{labels:data.map(r=>r.d),datasets:[{label:m.label,data:data.map(r=>r[mKey]||0),backgroundColor:m.color+'99',borderRadius:4,maxBarThickness:25}]},
+      options:opts});
+
+  }else if(mPeriod==='weekly'){
+    const wg={};
+    data.forEach(r=>{const w='أسبوع '+(r.w||1);if(!wg[w])wg[w]=[];wg[w].push(r[mKey]||0);});
+    const wd=Object.entries(wg).map(([k,v])=>({d:k,v:Math.round(v.reduce((a,b)=>a+b)/v.length)}));
+    mChart=new Chart(document.getElementById('m-chart'),{type:'bar',
+      data:{labels:wd.map(r=>r.d),datasets:[{label:'متوسط أسبوعي',data:wd.map(r=>r.v),backgroundColor:m.color+'99',borderRadius:4,maxBarThickness:40}]},
+      options:opts});
+
+  }else{
+    const L=[...data.map(r=>r.d),...[1,2,3,4,5,6,7].map(i=>'+'+i)];
+    const actual=[...data.map(r=>r[mKey]||0),...new Array(7).fill(null)];
+    const forecast=[...new Array(data.length).fill(null),...[1,2,3,4,5,6,7].map(i=>tr.predict(data.length+i-1))];
+    mChart=new Chart(document.getElementById('m-chart'),{type:'line',
+      data:{labels:L,datasets:[
+        {label:'فعلي',data:actual,borderColor:m.color,backgroundColor:m.color+'15',fill:true,tension:.3,pointRadius:2,spanGaps:false,borderWidth:2},
+        {label:'متوقع',data:forecast,borderColor:'#c8860a',borderDash:[5,3],tension:.3,pointRadius:4,pointBackgroundColor:'#c8860a',spanGaps:false,borderWidth:2}
+      ]},options:optsLeg});
+    document.getElementById('m-fbox').style.display='block';
+    document.getElementById('m-fg').innerHTML=
+      [1,3,5,7].map(d=>`<div class="fi"><div class="l">+${d} أيام</div><div class="v">${N(tr.predict(data.length+d-1))}</div><div style="font-size:9px;color:#7a95a8">${m.unit}</div></div>`).join('');
+    set('m-trend','الاتجاه: '+(tr.slope>5?'📈 تصاعدي':tr.slope<-5?'📉 تنازلي':'➡️ مستقر')+' | التغير اليومي: '+(tr.slope>0?'+':'')+Math.round(tr.slope)+' '+m.unit);
+  }
+}
+
+// ── FORM ──────────────────────────────────────
+const FIELDS=[
+  ['d','التاريخ (مثال: 6/4)','text'],
+  ['vessels','إجمالي السفن المتوقعة','number'],
+  ['vesselsCont','سفن الحاويات','number'],
+  ['vesselsGen','سفن البضائع العامة','number'],
+  ['expCont','الحاويات المتوقعة','number'],
+  ['tons','الطنيات المتوقعة','number'],
+  ['dpTot','DPW إجمالي الحاويات','number'],
+  ['dpOcc','DPW الإشغال %','number'],
+  ['dpR','DPW حاويات مبردة','number'],
+  ['dpP','DPW إشغال التبريد %','number'],
+  ['rsTot','RSGT إجمالي الحاويات','number'],
+  ['rsOcc','RSGT الإشغال %','number'],
+  ['rsR','RSGT حاويات مبردة','number'],
+  ['rsP','RSGT إشغال التبريد %','number'],
+  ['exp','حاويات صادر','number'],
+  ['imp','حاويات وارد','number'],
+  ['genImp','بضائع عامة وارد (طن)','number'],
+  ['roroExp','رو-رو صادر','number'],
+  ['roroImp','رو-رو وارد','number'],
+  ['trk','شاحنات البوابة','number'],
+  ['dep','حاويات مغادِرة','number'],
+];
+const fw=document.getElementById('form-wrap');
+FIELDS.forEach(([k,l,t])=>{
+  const d=document.createElement('div');
+  d.innerHTML=`<div style="font-size:10px;color:#4a6174;font-weight:600;margin-bottom:4px">${l}</div>`+
+    `<input id="fi-${k}" type="${t}" value="${t==='number'?0:''}" `+
+    `style="width:100%;background:#fff;border:1.5px solid #d0dce8;border-radius:8px;padding:8px 10px;font-family:Cairo;font-size:13px;color:#1a2e40;outline:none" `+
+    `onfocus="this.style.borderColor='#2a8fa5'" onblur="this.style.borderColor='#d0dce8'">`;
+  fw.appendChild(d);
+});
+
+function saveDay(){
+  const d=document.getElementById('fi-d').value.trim();
+  if(!d){alert('أدخل التاريخ');return;}
+  const row={w:Math.ceil(HIST.length/7)+1};
+  FIELDS.forEach(([k,,t])=>row[k]=t==='number'?Number(document.getElementById('fi-'+k).value):document.getElementById('fi-'+k).value);
+  const extra=HIST.filter(h=>!BASE.find(b=>b.d===h.d));
+  const ne=[...extra.filter(e=>e.d!==d),row];
+  try{localStorage.setItem('mawani-v4',JSON.stringify(ne));}catch(e){}
+  HIST=[...BASE,...ne];
+  render24();
+  FIELDS.forEach(([k,,t])=>{document.getElementById('fi-'+k).value=t==='number'?0:'';});
+  document.getElementById('save-ok').style.display='block';
+  setTimeout(()=>document.getElementById('save-ok').style.display='none',3000);
+  showTab(0);
+}
+
+// ── TABS ─────────────────────────────────────
+function showTab(n){
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===n));
+  document.querySelectorAll('.pg').forEach((p,i)=>p.classList.toggle('active',i===n));
+  if(n===1)setTimeout(renderCum,50);
+  if(n===2)setTimeout(renderAnalysis,50);
+  if(n===4){renderPrint();}
+}
+
+
+// ── PRINT RENDER ─────────────────────────────
+function renderPrint(){
+  const t=HIST[HIST.length-1];
+  const s=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+  const sw=(id,w,c)=>{const el=document.getElementById(id);if(el){el.style.width=Math.min(w,100)+'%';if(c)el.style.background=c;}};
+  const pc2=p=>p>=75?'#c0392b':p>=50?'#c8860a':'#1a7a4a';
+  s('pr-date',t.d+' | 2026');
+  s('pr-exp',N(t.exp)); s('pr-imp',N(t.imp));
+  s('pr-total',N((t.exp||0)+(t.imp||0)));
+  s('pr-gen',N(t.genImp)); s('pr-roroE',N(t.roroExp)); s('pr-roroI',N(t.roroImp));
+  s('pr-trk',N(t.trk)); s('pr-dep',N(t.dep));
+  s('pr-rsTot',N(t.rsTot)); s('pr-rsOcc','إشغال: '+t.rsOcc+'%');
+  s('pr-rsR',N(t.rsR)); s('pr-rsP','إشغال تبريد: '+t.rsP+'%');
+  sw('pr-pb-rs',Math.round(t.rsTot/88013*100),'#2a8fa5');
+  sw('pr-pb-rsc',Math.round(t.rsR/2584*100),pc2(Math.round(t.rsR/2584*100)));
+  s('pr-dpTot',N(t.dpTot)); s('pr-dpOcc','إشغال: '+t.dpOcc+'%');
+  s('pr-dpR',N(t.dpR)); s('pr-dpP','إشغال تبريد: '+t.dpP+'%');
+  sw('pr-pb-dp',Math.round(t.dpTot/63704*100),'#c8860a');
+  sw('pr-pb-dpc',Math.round(t.dpR/3620*100),pc2(Math.round(t.dpR/3620*100)));
+  s('pr-vessels',N(t.vessels)); s('pr-vCont',N(t.vesselsCont||0));
+  s('pr-vGen',N(t.vesselsGen||0)); s('pr-expCont',N(t.expCont||0)); s('pr-tons',N(t.tons||0));
+  const cum=HIST.reduce((a,r)=>({exp:a.exp+r.exp,imp:a.imp+r.imp,gen:a.gen+(r.genImp||0),roroE:a.roroE+(r.roroExp||0),roroI:a.roroI+(r.roroImp||0),trk:a.trk+(r.trk||0),dep:a.dep+(r.dep||0)}),{exp:0,imp:0,gen:0,roroE:0,roroI:0,trk:0,dep:0});
+  s('pr-cum-period',HIST[0].d+' – '+t.d+' | '+HIST.length+' يوم');
+  s('pr-c-exp',N(cum.exp)); s('pr-c-imp',N(cum.imp)); s('pr-c-gen',N(cum.gen));
+  s('pr-c-trk',N(cum.trk)); s('pr-c-roroE',N(cum.roroE)); s('pr-c-roroI',N(cum.roroI));
+  s('pr-c-dep',N(cum.dep)+' حاوية'); s('pr-c-avg',N(Math.round(cum.trk/HIST.length))+' شاحنة');
+  const tbody=document.getElementById('pr-tbody');
+  if(tbody){
+    tbody.innerHTML='';
+    HIST.forEach((r,i)=>{
+      const tr2=document.createElement('tr');
+      tr2.style.background=i%2===0?'#f8fafc':'#fff';
+      tr2.innerHTML=
+        '<td style="padding:4px 6px;font-weight:700;color:#0b3d6b">'+r.d+'</td>'+
+        '<td style="padding:4px;text-align:center">'+N(r.exp)+'</td>'+
+        '<td style="padding:4px;text-align:center">'+N(r.imp)+'</td>'+
+        '<td style="padding:4px;text-align:center">'+N(r.genImp)+'</td>'+
+        '<td style="padding:4px;text-align:center">'+N(r.trk)+'</td>'+
+        '<td style="padding:4px;text-align:center">'+N(r.dpTot)+'</td>'+
+        '<td style="padding:4px;text-align:center;font-weight:700;color:'+pc2(r.dpP)+'">'+r.dpP+'%</td>'+
+        '<td style="padding:4px;text-align:center">'+N(r.dpR)+'</td>'+
+        '<td style="padding:4px;text-align:center">'+N(r.rsTot)+'</td>'+
+        '<td style="padding:4px;text-align:center;font-weight:700;color:'+pc2(r.rsP)+'">'+r.rsP+'%</td>'+
+        '<td style="padding:4px;text-align:center">'+N(r.rsR)+'</td>';
+      tbody.appendChild(tr2);
+    });
+  }
+}
+
+// ── INIT ─────────────────────────────────────
+render24();
+renderPrint();
+</script>
+
+<!-- PRINT LAYOUT (hidden on screen, shown on print) -->
+<div id="print-layout">
+
+  <!-- Print Page 1: Header + المناولة + الساحات -->
+  <div class="p-page">
+    <!-- Header -->
+    <div class="p-hdr-port">
+      <div style="display:flex;align-items:center;gap:10px">
+        <img src="data:image/png;base64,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" style="height:40px;width:40px;object-fit:contain" alt="Mawani">
+        <div style="width:1px;height:36px;background:rgba(255,255,255,0.3)"></div>
+        <div>
+          <div style="font-size:13px;font-weight:900">موانئ MAWANI</div>
+          <div style="font-size:8px;opacity:0.7">SAUDI PORTS AUTHORITY</div>
+        </div>
+        <div style="width:1px;height:36px;background:rgba(255,255,255,0.3)"></div>
+        <div>
+          <div style="font-size:14px;font-weight:900">ميناء جدة الإسلامي</div>
+          <div style="font-size:9px;opacity:0.7">التقرير التشغيلي اليومي</div>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:10px;padding:6px 14px;text-align:center">
+        <div style="font-size:13px;font-weight:900" id="pr-date">—</div>
+        <div style="font-size:8px;opacity:0.7">آخر 24 ساعة</div>
+      </div>
+    </div>
+
+    <!-- المناولة -->
+    <div class="p-sec">
+      <div class="p-sh" style="border-bottom-color:#2a8fa5">
+        <div class="ic" style="background:#e8f4f7">🏗</div>
+        <div><div class="ttl">عمليات المناولة — آخر 24 ساعة</div></div>
+      </div>
+      <div class="p-g4">
+        <div class="p-kpi" style="background:#e8f4f7;border-color:#a8d8e3"><div class="lbl">📤 حاويات صادر</div><div class="val" style="color:#2a8fa5" id="pr-exp">—</div></div>
+        <div class="p-kpi" style="background:#fef9ed;border-color:#f5d78e"><div class="lbl">📥 حاويات وارد</div><div class="val" style="color:#c8860a" id="pr-imp">—</div></div>
+        <div class="p-kpi" style="background:#f5eef8;border-color:#c9a8e0"><div class="lbl">📊 إجمالي المناولة</div><div class="val" style="color:#6c3483" id="pr-total">—</div></div>
+        <div class="p-kpi" style="background:#edf7f2;border-color:#a3d9bc"><div class="lbl">🚚 بضائع عامة وارد</div><div class="val" style="color:#1a7a4a" id="pr-gen">—</div><div class="sub">طن</div></div>
+        <div class="p-kpi"><div class="lbl">🚗 رو-رو صادر</div><div class="val" style="color:#546e7a" id="pr-roroE">—</div><div class="sub">عربة</div></div>
+        <div class="p-kpi"><div class="lbl">🚙 رو-رو وارد</div><div class="val" style="color:#546e7a" id="pr-roroI">—</div><div class="sub">عربة</div></div>
+        <div class="p-kpi" style="background:#edf7f2;border-color:#a3d9bc"><div class="lbl">🚛 الشاحنات الزائرة</div><div class="val" style="color:#1a7a4a" id="pr-trk">—</div></div>
+        <div class="p-kpi" style="background:#f5eef8;border-color:#c9a8e0"><div class="lbl">🚪 حاويات مغادِرة</div><div class="val" style="color:#6c3483" id="pr-dep">—</div></div>
+      </div>
+    </div>
+
+    <!-- جاهزية الساحات -->
+    <div class="p-sec">
+      <div class="p-sh" style="border-bottom-color:#c8860a">
+        <div class="ic" style="background:#fef9ed">📦</div>
+        <div><div class="ttl">جاهزية الساحات والطاقة الاستيعابية</div></div>
+      </div>
+      <div class="p-g2">
+        <!-- RSGT -->
+        <div class="p-tb" style="background:#e8f4f7;border-color:#a8d8e3">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px">
+            <div style="font-size:16px">🔵</div>
+            <div><div style="font-size:12px;font-weight:800;color:#0b3d6b">RSGT — بوابة البحر الأحمر</div></div>
+          </div>
+          <div class="p-g2">
+            <div class="p-kpi" style="background:#fff;border-color:#a8d8e3">
+              <div class="lbl">🏗 الحاويات الحالية</div><div class="val" style="color:#2a8fa5" id="pr-rsTot">—</div>
+              <div class="sub" id="pr-rsOcc">—</div>
+              <div class="p-bar"><div class="p-bar-f" id="pr-pb-rs" style="background:#2a8fa5"></div></div>
+              <div style="font-size:8px;color:#7a95a8;margin-top:2px">الطاقة: 84,919</div>
+            </div>
+            <div class="p-kpi" style="background:#fff;border-color:#a3d9bc">
+              <div class="lbl">🧊 حاويات مبردة</div><div class="val" id="pr-rsR" style="color:#1a7a4a">—</div>
+              <div class="sub" id="pr-rsP">—</div>
+              <div class="p-bar"><div class="p-bar-f" id="pr-pb-rsc"></div></div>
+              <div style="font-size:8px;color:#7a95a8;margin-top:2px">المقابس: 2,584</div>
+            </div>
+          </div>
+        </div>
+        <!-- DPW -->
+        <div class="p-tb" style="background:#fef9ed;border-color:#f5d78e">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px">
+            <div style="font-size:16px">🟡</div>
+            <div><div style="font-size:12px;font-weight:800;color:#0b3d6b">DP World — موانئ دبي العالمية</div></div>
+          </div>
+          <div class="p-g2">
+            <div class="p-kpi" style="background:#fff;border-color:#f5d78e">
+              <div class="lbl">🏗 الحاويات الحالية</div><div class="val" style="color:#c8860a" id="pr-dpTot">—</div>
+              <div class="sub" id="pr-dpOcc">—</div>
+              <div class="p-bar"><div class="p-bar-f" id="pr-pb-dp" style="background:#c8860a"></div></div>
+              <div style="font-size:8px;color:#7a95a8;margin-top:2px">الطاقة: 57,675</div>
+            </div>
+            <div class="p-kpi" style="background:#fff;border-color:#f5c0bb">
+              <div class="lbl">🧊 حاويات مبردة</div><div class="val" id="pr-dpR" style="color:#c0392b">—</div>
+              <div class="sub" id="pr-dpP">—</div>
+              <div class="p-bar"><div class="p-bar-f" id="pr-pb-dpc"></div></div>
+              <div style="font-size:8px;color:#7a95a8;margin-top:2px">المقابس: 2,292</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- MPT -->
+      <div class="p-g3" style="margin-top:0">
+        <div class="p-kpi" style="background:#edf7f2;border-color:#a3d9bc"><div class="lbl">🟢 MPT — البضائع العامة</div><div class="val" style="color:#1a7a4a;font-size:14px">✅ توجد مساحات</div></div>
+        <div class="p-kpi" style="background:#edf7f2;border-color:#a3d9bc"><div class="lbl">🚗 طاقة العربات</div><div class="val" style="color:#1a7a4a">13,000</div><div class="sub">عربة متاحة</div></div>
+        <div class="p-kpi" style="background:#e8f4f7;border-color:#a8d8e3"><div class="lbl">⚓ القاطرات العاملة</div><div class="val" style="color:#0b3d6b">8</div><div class="sub">قاطرة — جاهزية كاملة</div></div>
+      </div>
+    </div>
+
+    <!-- السفن المتوقعة -->
+    <div class="p-sec">
+      <div class="p-sh" style="border-bottom-color:#1a6fa8">
+        <div class="ic" style="background:#e8f4f7">🚢</div>
+        <div><div class="ttl">حركة السفن المتوقعة — خلال 10 أيام</div></div>
+      </div>
+      <div class="p-g4">
+        <div class="p-kpi" style="background:#e8f4f7;border-color:#a8d8e3"><div class="lbl">🚢 إجمالي السفن</div><div class="val" style="color:#0b3d6b" id="pr-vessels">—</div><div class="sub">سفينة</div></div>
+        <div class="p-kpi"><div class="lbl">📦 سفن الحاويات</div><div class="val" style="color:#2a8fa5" id="pr-vCont">—</div><div class="sub">سفينة</div></div>
+        <div class="p-kpi"><div class="lbl">🏭 سفن البضائع</div><div class="val" style="color:#1a7a4a" id="pr-vGen">—</div><div class="sub">سفينة</div></div>
+        <div class="p-kpi" style="background:#fef9ed;border-color:#f5d78e"><div class="lbl">📦 الحاويات المتوقعة</div><div class="val" style="color:#c8860a" id="pr-expCont">—</div><div class="sub">حاوية</div></div>
+        <div class="p-kpi"><div class="lbl">⚖️ الطنيات المتوقعة</div><div class="val" style="color:#546e7a" id="pr-tons">—</div><div class="sub">طن</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Print Page 2: التجميعي -->
+  <div class="p-page">
+    <div style="font-size:15px;font-weight:900;color:#0b3d6b;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #2a8fa5">
+      📊 التقرير التجميعي — <span id="pr-cum-period">—</span>
+    </div>
+    <div class="p-sec">
+      <div class="p-sh" style="border-bottom-color:#2a8fa5">
+        <div class="ic" style="background:#e8f4f7">📊</div>
+        <div><div class="ttl">الإجماليات التراكمية</div></div>
+      </div>
+      <div class="p-g4">
+        <div class="p-kpi" style="background:#e8f4f7;border-color:#a8d8e3"><div class="lbl">📤 إجمالي صادر</div><div class="val" style="color:#2a8fa5" id="pr-c-exp">—</div></div>
+        <div class="p-kpi" style="background:#fef9ed;border-color:#f5d78e"><div class="lbl">📥 إجمالي وارد</div><div class="val" style="color:#c8860a" id="pr-c-imp">—</div></div>
+        <div class="p-kpi" style="background:#edf7f2;border-color:#a3d9bc"><div class="lbl">🚚 إجمالي بضائع</div><div class="val" style="color:#1a7a4a" id="pr-c-gen">—</div><div class="sub">طن</div></div>
+        <div class="p-kpi" style="background:#f5eef8;border-color:#c9a8e0"><div class="lbl">🚛 إجمالي شاحنات</div><div class="val" style="color:#6c3483" id="pr-c-trk">—</div></div>
+        <div class="p-kpi"><div class="lbl">🚗 رو-رو صادر</div><div class="val" style="color:#546e7a" id="pr-c-roroE">—</div><div class="sub">عربة</div></div>
+        <div class="p-kpi"><div class="lbl">🚙 رو-رو وارد</div><div class="val" style="color:#546e7a" id="pr-c-roroI">—</div><div class="sub">عربة</div></div>
+        <div class="p-kpi"><div class="lbl">🚪 حاويات مغادِرة</div><div class="val" id="pr-c-dep">—</div></div>
+        <div class="p-kpi" style="background:#e8f4f7;border-color:#a8d8e3"><div class="lbl">📊 متوسط شاحنات يومي</div><div class="val" style="color:#2a8fa5" id="pr-c-avg">—</div></div>
+      </div>
+    </div>
+    <!-- جدول مفصل -->
+    <div class="p-sec">
+      <div class="p-sh" style="border-bottom-color:#2a8fa5">
+        <div class="ic" style="background:#e8f4f7">📋</div>
+        <div><div class="ttl">البيانات التفصيلية اليومية</div></div>
+      </div>
+      <table id="pr-table" style="width:100%;border-collapse:collapse;font-size:9.5px;direction:rtl">
+        <thead>
+          <tr style="background:#0b3d6b;color:#fff">
+            <th style="padding:5px 6px;text-align:right">التاريخ</th>
+            <th style="padding:5px 4px;text-align:center">صادر</th>
+            <th style="padding:5px 4px;text-align:center">وارد</th>
+            <th style="padding:5px 4px;text-align:center">بضائع</th>
+            <th style="padding:5px 4px;text-align:center">شاحنات</th>
+            <th style="padding:5px 4px;text-align:center">DPW حاويات</th>
+            <th style="padding:5px 4px;text-align:center">DPW تبريد%</th>
+            <th style="padding:5px 4px;text-align:center">DPW مبردة</th>
+            <th style="padding:5px 4px;text-align:center">RSGT حاويات</th>
+            <th style="padding:5px 4px;text-align:center">RSGT تبريد%</th>
+            <th style="padding:5px 4px;text-align:center">RSGT مبردة</th>
+          </tr>
+        </thead>
+        <tbody id="pr-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- Modal نسبة الصادر/الوارد -->
+<div id="ratio-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:1000;overflow-y:auto" onclick="if(event.target===this)closeRatioModal()">
+  <div style="background:#fff;border-radius:16px;margin:30px auto;max-width:600px;padding:0;direction:rtl;overflow:hidden">
+    <div style="background:linear-gradient(135deg,#6c3483,#9b59b6);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-size:14px;font-weight:900">⚖️ نسبة الصادر إلى الوارد</div>
+        <div style="font-size:9px;opacity:.7" id="rm-title">مؤشر التوازن التشغيلي</div>
+      </div>
+      <button onclick="closeRatioModal()" style="background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font-family:'Cairo';font-size:13px">✕</button>
+    </div>
+    <div style="padding:16px" id="rm-content"></div>
+  </div>
+</div>
+<script>
+function openRatioModal(){
+  if(!window._ratioData) return;
+  const rd=window._ratioData;
+  function col(r){return r>=1.1?'#1a7a4a':r>=0.95?'#c8860a':'#c0392b';}
+  function lbl(r){return r>=1.1?'صادر يغطي الوارد ✅':r>=0.95?'شبه توازن 🟡':'وارد يتراكم ⚠️';}
+  function card(title,r,e,i,extra){
+    const d=e-i;const c=col(r);const pct=Math.min(Math.round(r*50),100);
+    return `<div style="background:#f8fafc;border:1.5px solid #e0e8f0;border-radius:10px;padding:12px;margin-bottom:10px">
+      <div style="font-weight:800;color:#0b3d6b;font-size:11px;margin-bottom:8px">${title}</div>
+      <div style="display:grid;grid-template-columns:1fr 2fr;gap:10px;align-items:center">
+        <div style="text-align:center">
+          <div style="font-size:32px;font-weight:900;color:${c}">${r.toFixed(2)}x</div>
+          <div style="font-size:9px;color:${c};font-weight:600;margin-top:2px">${lbl(r)}</div>
+        </div>
+        <div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px">
+            <div style="background:#e8f4f7;border-radius:6px;padding:6px;text-align:center">
+              <div style="font-size:8px;color:#2a8fa5;font-weight:600">📤 صادر</div>
+              <div style="font-size:15px;font-weight:900;color:#2a8fa5">${N(e)}</div>
+            </div>
+            <div style="background:#fef9ed;border-radius:6px;padding:6px;text-align:center">
+              <div style="font-size:8px;color:#c8860a;font-weight:600">📥 وارد</div>
+              <div style="font-size:15px;font-weight:900;color:#c8860a">${N(i)}</div>
+            </div>
+          </div>
+          <div style="background:#f5f7fa;border-radius:6px;padding:6px;text-align:center;font-size:9px">
+            <span style="color:${c};font-weight:700">الفجوة: ${d>=0?'+':''}${N(d)} حاوية</span>
+            <span style="color:#7a95a8;margin-right:8px">${d>=0?'صادر أكثر':'وارد أكثر'}</span>
+          </div>
+          <div style="height:8px;background:#e8eef5;border-radius:4px;margin-top:6px;position:relative">
+            <div style="position:absolute;left:50%;top:0;width:2px;height:8px;background:#546e7a"></div>
+            <div style="width:${pct}%;height:100%;background:${c};border-radius:4px;opacity:.85"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:7px;color:#7a95a8;margin-top:2px"><span>0x</span><span>توازن 1.0x</span><span>2.0x</span></div>
+          ${extra||''}
+        </div>
+      </div>
+    </div>`;
+  }
+  // Weekly breakdown table
+  let wTable='<div style="margin-top:8px"><div style="font-size:8px;font-weight:700;color:#0b3d6b;margin-bottom:4px">أيام الأسبوع:</div><table style="width:100%;font-size:8px;border-collapse:collapse">';
+  wTable+='<tr style="background:#0b3d6b;color:#fff"><th style="padding:4px;text-align:right">اليوم</th><th style="padding:4px">صادر</th><th style="padding:4px">وارد</th><th style="padding:4px">النسبة</th></tr>';
+  rd.week.days.forEach(r=>{
+    const rr=r.imp>0?r.exp/r.imp:0;
+    const rc=col(rr);
+    wTable+=`<tr style="background:#f8fafc"><td style="padding:3px 4px;font-weight:700;color:#0b3d6b">${r.d}</td><td style="padding:3px;text-align:center">${N(r.exp)}</td><td style="padding:3px;text-align:center">${N(r.imp)}</td><td style="padding:3px;text-align:center;font-weight:700;color:${rc}">${rr.toFixed(2)}x</td></tr>`;
+  });
+  wTable+='</table></div>';
+  const html=`
+    ${card('📅 اليوم — '+rd.day.d, rd.day.r, rd.day.e, rd.day.i, '')}
+    ${card('📆 الأسبوع الحالي ('+rd.week.days.length+' أيام)', rd.week.r, rd.week.e, rd.week.i, wTable)}
+    ${card('📊 التراكمي ('+rd.cum.days.length+' يوم)', rd.cum.r, rd.cum.e, rd.cum.i, '')}
+    <div style="background:#f5eef8;border-radius:8px;padding:8px;text-align:center;font-size:8px;color:#4a6174">
+      🟢 أكثر من 1.0x = الصادر يغطي الوارد | 🟡 0.95–1.0x = توازن تقريبي | 🔴 أقل من 0.95x = الوارد يتراكم في الميناء
+    </div>`;
+  document.getElementById('rm-content').innerHTML=html;
+  document.getElementById('ratio-modal').style.display='block';
+}
+function closeRatioModal(){document.getElementById('ratio-modal').style.display='none';}
+</script>
+</body>
+</html>
